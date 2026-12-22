@@ -60,3 +60,14 @@ void main() {
   gl_FragColor = vec4(vec3(min(light, 1.0) * fog * uShade), 1.0);
 }
 `;
+
+export const snakeVertexShader = `
+varying vec3 vNormal;
+varying float vDepth;
+void main() {
+  vec4 view = viewMatrix * modelMatrix * instanceMatrix * vec4(position, 1.0);
+  vNormal = normalize(mat3(modelMatrix) * normal);
+  vDepth = -view.z;
+  gl_Position = projectionMatrix * view;
+}
+`;

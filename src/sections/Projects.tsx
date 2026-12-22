@@ -6,12 +6,24 @@ const Picture = ({ images, alt, layout, size: [width, height] }: Project) =>
    images.length > 1 ? (
       <Tilt className={layout}>
          {images.map((image, index) => (
-            <img key={image} src={image} alt={index ? "" : alt} width={width} height={height} />
+            <img
+               key={image}
+               src={image}
+               alt={index ? "" : alt}
+               width={width}
+               height={height}
+            />
          ))}
       </Tilt>
    ) : (
       <Tilt>
-         <img src={images[0]} alt={alt} width={width} height={height} loading="lazy" />
+         <img
+            src={images[0]}
+            alt={alt}
+            width={width}
+            height={height}
+            loading="lazy"
+         />
       </Tilt>
    );
 
@@ -59,8 +71,8 @@ const Projects = () => (
       <div className="opening" data-reveal>
          <h2>Selected projects</h2>
          <p className="lead">
-            AI systems, business software and games. Some I built alone, some with
-            friends.
+            AI systems, business software and games. Some I built alone, some
+            with friends.
          </p>
       </div>
       {PROJECTS.map((project) => (
