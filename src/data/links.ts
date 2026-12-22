@@ -1,0 +1,17 @@
+export const EMAIL = "jlordsty128@gmail.com";
+export const PHONE = "+61449977526";
+export const RESUME =
+   "https://drive.google.com/file/d/1e0z5MmQ3_MINJDHgJFbO-LwZ6FWD0-4n/view?usp=sharing";
+
+export const PROFILES = [
+   { label: "GitHub", href: "https://github.com/jlords32" },
+   { label: "LinkedIn", href: "https://www.linkedin.com/in/jlords32/" },
+   { label: "itch.io", href: "https://jlords32.itch.io" },
+];
+
+export const SECTIONS = [
+   { label: "Projects", href: "#projects" },
+   { label: "Story", href: "#about" },
+   { label: "Work", href: "#work" },
+   { label: "Contact", href: "#contact" },
+];
