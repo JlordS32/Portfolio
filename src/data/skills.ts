@@ -4,7 +4,7 @@ export const STATEMENT =
 export const SKILLS = [
    {
       title: "AI systems",
-      text: "Models and agents that do a real job.",
+      text: "Agents, computer vision and audio models built into a working product.",
       projects: [
          { label: "ClipFarm", href: "#clipfarm" },
          { label: "FilterPass", href: "#filterpass" },
@@ -13,12 +13,12 @@ export const SKILLS = [
    },
    {
       title: "Data analytics",
-      text: "Raw numbers turned into clear reports.",
+      text: "Dashboards and automatic reports from data you already have.",
       projects: [{ label: "M365 Reports", href: "#m365" }],
    },
    {
       title: "Software",
-      text: "Apps with solid backends and tests.",
+      text: "Internal tools and full-stack apps with a database, an API and tests.",
       projects: [
          { label: "Invoice App", href: "#invoice-app" },
          { label: "ClipFarm", href: "#clipfarm" },
@@ -26,14 +26,14 @@ export const SKILLS = [
    },
    {
       title: "Websites",
-      text: "Fast pages with some character.",
+      text: "Landing pages and business sites, designed and built from scratch.",
       projects: [
          { label: "FatigueSense site", href: "https://fatiguesense-landing.vercel.app" },
       ],
    },
    {
       title: "Games",
-      text: "Small games with one good idea each.",
+      text: "Playable prototypes and small games for browser and phone.",
       projects: [
          { label: "Let Go", href: "#let-go" },
          { label: "MagiPlant", href: "#magiplant" },
@@ -42,9 +42,9 @@ export const SKILLS = [
 ];
 
 export const TOOLS = [
-   { area: "Web", names: "React, Next.js, TypeScript, Tailwind CSS, Node.js, Express, Supabase, Firebase, SQL" },
+   { area: "Web", names: "React, TypeScript, Tailwind CSS, Node.js, Express, Supabase, SQL" },
    { area: "Mobile", names: "React Native, Expo, Kotlin" },
    { area: "AI", names: "PyTorch, computer vision, audio models, AI coding agents" },
-   { area: "Data", names: "Python, Pandas, SQL, R, Jupyter, Plotly Dash" },
-   { area: "Games", names: "Unity, C#, C++, Canvas" },
+   { area: "Data", names: "Python, Pandas, SQL, Jupyter, Plotly Dash" },
+   { area: "Games", names: "Unity, C#, Canvas" },
 ];

@@ -54,8 +54,8 @@
    position: absolute;
    left: 50%;
    bottom: -25svh;
-   width: min(118svh, 82vw);
-   mask-image: linear-gradient(to right, transparent, #000 14% 86%, transparent);
+   width: min(165svh, 114vw);
+   mask-image: linear-gradient(to right, transparent, #000 6% 94%, transparent);
    height: auto;
    translate: -50% 0;
    transform: scale(calc(1 + var(--p) * 0.35));
@@ -89,8 +89,13 @@
 .hero-side {
    display: grid;
    justify-items: start;
-   gap: 1.25rem;
-   max-width: 19.5rem;
+   gap: 0.875rem;
+   max-width: 23rem;
+}
+
+.availability {
+   color: var(--red);
+   font-weight: 520;
 }
 
 .statement {
@@ -150,7 +155,7 @@
 }
 
 .skills li > p:nth-child(2) {
-   max-width: 15rem;
+   max-width: 17rem;
    color: var(--soft);
 }
 

@@ -43,7 +43,7 @@ const Chapter = (props: ChapterProps) => {
          ref={panelRef}
          className={`panel chapter ${isActive || !isPinned ? "is-active" : ""}`}
       >
-         <Sequence frames={frames} size={size} handle={sequence} />
+         <Sequence frames={frames} width={size} height={size} handle={sequence} />
          <div className="chapter-copy">
             <h3>{title}</h3>
             <p>{text}</p>

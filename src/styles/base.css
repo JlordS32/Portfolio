@@ -8,7 +8,7 @@
    --red: #ff4b33;
    --edge: clamp(1rem, 2.2vw, 2.25rem);
    --gap: clamp(0.75rem, 1.1vw, 1.125rem);
-   --space: clamp(6rem, 13vw, 13rem);
+   --space: clamp(5rem, 10vw, 10rem);
    --round: clamp(0.875rem, 1.2vw, 1.25rem);
    --small: 0.875rem;
    --text: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);

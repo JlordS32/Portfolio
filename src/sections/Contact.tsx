@@ -1,7 +1,8 @@
 import { useState } from "react";
 import OutLink from "../components/OutLink";
 import SnakeGame from "../components/SnakeGame";
-import { EMAIL, PHONE, PROFILES } from "../data/links";
+import { AVAILABILITY } from "../data/availability";
+import { EMAIL, LINKEDIN, PHONE, PROFILES, RESUME } from "../data/links";
 
 const Contact = () => {
    const [hasCopied, setHasCopied] = useState(false);
@@ -23,8 +24,7 @@ const Contact = () => {
                <h2>Let's build something</h2>
                <div>
                   <p>
-                     Need a developer, have a question, or just want to talk about
-                     brick phones? My inbox is always open.
+                     Tell me what you want built and when you need it. {AVAILABILITY}
                   </p>
                   <p className="email">
                      <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
@@ -38,6 +38,8 @@ const Contact = () => {
                      <a className="link" href={`tel:${PHONE}`}>
                         {PHONE}
                      </a>
+                     <OutLink label="Resume" href={RESUME} />
+                     <OutLink {...LINKEDIN} />
                   </div>
                </div>
             </div>

@@ -1,6 +1,6 @@
 import portrait from "../assets/img/jaylou.webp";
 import { TOOLS } from "../data/skills";
-import { RESPONSIBILITIES } from "../data/story";
+import { EDUCATION, RESPONSIBILITIES } from "../data/story";
 
 const Experience = () => (
    <section id="work" className="experience">
@@ -9,7 +9,7 @@ const Experience = () => (
             src={portrait}
             alt="Jaylou in glasses and a checked shirt"
             width="1000"
-            height="1190"
+            height="1130"
             loading="lazy"
          />
       </div>
@@ -25,11 +25,22 @@ const Experience = () => (
             >
                Pacific Data Solutions
             </a>
-            , since January 2023.
+            , since January 2023, alongside my degree.
          </p>
          <ul>
             {RESPONSIBILITIES.map((item) => (
                <li key={item}>{item}</li>
+            ))}
+         </ul>
+      </div>
+      <div className="education" data-reveal>
+         <h2 className="small-title">Education</h2>
+         <ul>
+            {EDUCATION.map(({ title, place }) => (
+               <li key={title}>
+                  {title}
+                  <span>{place}</span>
+               </li>
             ))}
          </ul>
       </div>

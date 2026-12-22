@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef } from "react";
 import OutLink from "../components/OutLink";
 import Sequence, { type SequenceHandle } from "../components/Sequence";
 import { FRAMES } from "../data/frames";
-import { RESUME } from "../data/links";
+import { AVAILABILITY, STUDY_LINE } from "../data/availability";
+import { LINKEDIN, RESUME } from "../data/links";
 import { useIsNarrow, useIsStill } from "../hooks/useMotion";
 import { useScrollProgress } from "../hooks/useScrollProgress";
 
@@ -58,7 +59,8 @@ const Hero = () => {
             </p>
             <Sequence
                frames={isNarrow ? FRAMES.heroSmall : FRAMES.hero}
-               size={isNarrow ? 720 : 1080}
+               width={isNarrow ? 720 : 1512}
+               height={isNarrow ? 720 : 1080}
                handle={sequence}
                className="hero-object"
                isEager
@@ -71,14 +73,16 @@ const Hero = () => {
                </h1>
                <div className="hero-side">
                   <p>
-                     I'm Jaylou Rasonabe, an AI student and developer in Sydney. I
-                     also make websites and do data analytics.
+                     I'm Jaylou Rasonabe, an AI and full-stack developer in Sydney,{" "}
+                     {STUDY_LINE}. I also make websites and do data analytics.
                   </p>
+                  <p className="availability">{AVAILABILITY}</p>
                   <p className="links">
                      <a className="button" href="#projects">
                         See my work
                      </a>
                      <OutLink label="Resume" href={RESUME} />
+                     <OutLink {...LINKEDIN} />
                   </p>
                </div>
             </div>

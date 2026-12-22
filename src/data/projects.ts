@@ -16,6 +16,7 @@ export type Project = {
    tools: string;
    alt: string;
    links: { label: string; href: string }[];
+   steps?: { title: string; text: string }[];
 };
 
 export const PROJECTS: Project[] = [
@@ -26,12 +27,30 @@ export const PROJECTS: Project[] = [
       role: "Solo build, open source",
       lead: "Turns long streams into short vertical clips.",
       detail:
-         "It scans a recording for the moments worth keeping, cuts and captions them, and waits for you to approve each one. AI can choose the cut and write the title. I built the backend and the web app, and it all runs on your own computer, with more than 700 automated tests behind it.",
+         "It scans a recording for the moments worth keeping, cuts and captions them, and waits for you to approve each one. I built both halves: a Python backend and the web app you review clips in. AI can choose the cut and write the title, but code checks every answer before it is used.",
       tools: "Python, FastAPI, PostgreSQL, FFmpeg, React, TypeScript",
       alt: "ClipFarm showing a finished vertical clip, ready to approve",
       links: [
          { label: "Backend code", href: "https://github.com/JlordS32/clipfarm-backend" },
          { label: "Web app code", href: "https://github.com/JlordS32/clipfarm-night-studio" },
+      ],
+      steps: [
+         {
+            title: "Find",
+            text: "Ranks moments by loudness, the most replayed graph and chat activity.",
+         },
+         {
+            title: "Cut",
+            text: "Renders 1080 x 1920 clips with word by word captions and a webcam layout.",
+         },
+         {
+            title: "Recover",
+            text: "Jobs are leased from PostgreSQL, so work survives a crash and is never done twice at once.",
+         },
+         {
+            title: "Approve",
+            text: "You watch, trim or reject each clip. Nothing goes out without a yes.",
+         },
       ],
    },
    {
@@ -56,9 +75,9 @@ export const PROJECTS: Project[] = [
       role: "Team research, mobile and benchmarking",
       lead: "Catches AI deepfake voices in live audio.",
       detail:
-         "A team research project. I built most of the mobile app, including a native Android module that captures microphone and call audio, and the pipeline that benchmarks our detection model against published ones.",
+         "About 90% accurate on 148,176 test clips. The best published model we tested reached 94%, but ours is under a third of its size. I built most of the mobile app, including the native Android module that captures call audio, and the pipeline that ran those benchmarks.",
       tools: "React Native, Expo, TypeScript, Kotlin, WebSockets, PyTorch",
-      alt: "FilterPass live monitor with a microphone button",
+      alt: "FilterPass flagging a likely synthetic voice, next to its session report, with demo data",
       links: [
          { label: "App code", href: "https://github.com/MeNMaHomies/filterpass-mobile" },
          { label: "Benchmark code", href: "https://github.com/MeNMaHomies/filterpass-benchmark" },
@@ -86,9 +105,9 @@ export const PROJECTS: Project[] = [
       role: "Team lead",
       lead: "Reads mental fatigue through a webcam.",
       detail:
-         "I lead this team project. Computer vision models read the eyes, mouth and posture, and a recurrent network turns the last 30 seconds into a focus score. I also built the landing page, with a waitlist and feedback forms.",
+         "Computer vision reads the eyes, mouth and posture, and a recurrent network turns the last 30 seconds into a focus score. The eye model is 98% accurate on our own test images and 89% on public ones it had to generalise to. Still in development. I also built the landing page.",
       tools: "Python, PyTorch, MediaPipe, YOLO, React, Supabase",
-      alt: "FatigueSense landing page",
+      alt: "FatigueSense landing page and its focus score panel",
       links: [
          { label: "Visit the site", href: "https://fatiguesense-landing.vercel.app" },
          { label: "Code", href: "https://github.com/Fatigue-Sense/fatigue-sense" },
@@ -113,12 +132,12 @@ export const PROJECTS: Project[] = [
       id: "m365",
       title: "M365 Reports",
       image: m365,
-      role: "Desktop app for IT teams",
+      role: "Built at my day job",
       lead: "Microsoft 365 licence reports without the manual work.",
       detail:
-         "A desktop app for IT admins. It pulls licence and user data from the Microsoft Graph API, charts it on a dashboard, and generates the PDF report a client receives.",
+         "An internal desktop app I built at Pacific Data Solutions. It pulls licence and user data from the Microsoft Graph API, charts it on a dashboard, and writes the PDF report a client receives. The code is private.",
       tools: "Python, Plotly Dash, Flask, Pandas, Microsoft Graph API",
-      alt: "Report builder with a sample PDF preview",
+      alt: "M365 Reports dashboard with a licence chart, using sample data",
       links: [],
    },
 ];

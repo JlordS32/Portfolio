@@ -25,7 +25,7 @@ const Statement = () => {
             ))}
          </p>
          <h2 id="what-i-do" className="small-title">
-            What I do
+            What I can build for you
          </h2>
          <ul className="skills" data-reveal>
             {SKILLS.map(({ title, text, projects }) => (

@@ -8,8 +8,8 @@ const Speed = () => (
       <div className="section-head" data-reveal>
          <h2>Built fast, on a small budget</h2>
          <p>
-            I plan the work, AI writes alongside me, and tests keep it honest. That
-            gets a real product out in days.
+            I decide what to build and how it fits together. AI writes code
+            alongside me, and automated tests check it.
          </p>
       </div>
       <div className="speed-grid">
@@ -18,8 +18,7 @@ const Speed = () => (
                <p className="figure">10 days</p>
                <h3>ClipFarm, from first commit to working app</h3>
                <p>
-                  Backend and web app together: about 40,000 lines of code and more
-                  than 700 automated tests.
+                  Backend and web app together, about 40,000 lines of code.
                </p>
             </div>
             <figure>
@@ -27,6 +26,7 @@ const Speed = () => (
                   {CLIPFARM_COMMITS.map((count, index) => (
                      <span
                         key={index}
+                        className={count === BUSIEST ? "is-busiest" : ""}
                         style={
                            {
                               "--tall": count / BUSIEST,
@@ -38,7 +38,9 @@ const Speed = () => (
                      </span>
                   ))}
                </div>
-               <figcaption>{CLIPFARM_TOTAL} commits, day by day</figcaption>
+               <figcaption>
+                  {CLIPFARM_TOTAL} commits, {BUSIEST} on the busiest day
+               </figcaption>
             </figure>
          </article>
          <article className="panel speed-plan" data-reveal>
@@ -48,29 +50,30 @@ const Speed = () => (
                <p>One ordinary subscription, no big AI bill.</p>
             </div>
          </article>
+         <article className="panel speed-tests" data-reveal>
+            <p className="figure">700+ tests</p>
+            <div>
+               <h3>Written for ClipFarm along the way</h3>
+               <p>Speed only counts if it keeps working.</p>
+            </div>
+         </article>
          <article className="panel speed-hours" data-reveal>
             <p className="figure">3 hours</p>
             <div>
-               <h3>Let Go's core game</h3>
-               <p>It was playable after 3 minutes.</p>
-            </div>
-         </article>
-         <article className="panel speed-tokens" data-reveal>
-            <p className="figure">100M tokens</p>
-            <div>
-               <h3>Roughly what that core game took</h3>
+               <h3>To build Let Go's core game</h3>
                <p>
-                  Tokens are the text an AI reads and writes, and what you pay for.
+                  The first version was playable in 3 minutes. Then came the
+                  hardening and an online leaderboard.
                </p>
             </div>
          </article>
-         <article className="panel speed-cache" data-reveal>
-            <p className="figure">97%</p>
+         <article className="panel speed-tokens" data-reveal>
+            <p className="figure">97% cached</p>
             <div>
-               <h3>Cache hit rate on Let Go</h3>
+               <h3>How Let Go stayed cheap</h3>
                <p>
-                  Nearly everything the AI read was reused instead of paid for again
-                  at full price.
+                  The core game took about 100M AI tokens. A 97% cache hit rate means
+                  most of what the AI read was reused at a fraction of the price.
                </p>
             </div>
          </article>

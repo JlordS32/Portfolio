@@ -4,7 +4,8 @@ export type SequenceHandle = { target: number };
 
 type SequenceProps = {
    frames: string[];
-   size: number;
+   width: number;
+   height: number;
    handle: RefObject<SequenceHandle>;
    className?: string;
    isEager?: boolean;
@@ -20,7 +21,8 @@ const loadOrder = (count: number) => {
    return [...order];
 };
 
-const Sequence = ({ frames, size, handle, className = "", isEager }: SequenceProps) => {
+const Sequence = (props: SequenceProps) => {
+   const { frames, width, height, handle, className = "", isEager } = props;
    const canvasRef = useRef<HTMLCanvasElement>(null);
 
    useEffect(() => {
@@ -46,8 +48,8 @@ const Sequence = ({ frames, size, handle, className = "", isEager }: SequencePro
          const index = nearestLoaded(Math.round(current * (frames.length - 1)));
          if (index < 0 || index === shown) return;
          shown = index;
-         context.clearRect(0, 0, size, size);
-         context.drawImage(images[index], 0, 0, size, size);
+         context.clearRect(0, 0, width, height);
+         context.drawImage(images[index], 0, 0, width, height);
       };
 
       const load = async () => {
@@ -80,13 +82,13 @@ const Sequence = ({ frames, size, handle, className = "", isEager }: SequencePro
          observer.disconnect();
          cancelAnimationFrame(frame);
       };
-   }, [frames, size, handle, isEager]);
+   }, [frames, width, height, handle, isEager]);
 
    return (
       <canvas
          ref={canvasRef}
-         width={size}
-         height={size}
+         width={width}
+         height={height}
          className={className}
          aria-hidden="true"
       />

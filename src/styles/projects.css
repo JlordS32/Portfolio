@@ -22,6 +22,7 @@
 
 .project-media {
    aspect-ratio: 16 / 11;
+   min-height: 0;
    overflow: clip;
    background: #040607;
 }
@@ -64,7 +65,7 @@
 }
 
 .project-clipfarm .project-media {
-   aspect-ratio: 2.05;
+   aspect-ratio: 2.3;
 }
 
 .project-clipfarm h3 {
@@ -79,9 +80,32 @@
    letter-spacing: -0.02em;
 }
 
+.steps {
+   display: grid;
+   grid-template-columns: repeat(4, 1fr);
+   gap: 1.5rem var(--gap);
+   margin-inline: clamp(1.25rem, 1.8vw, 2rem);
+   padding-block: 1.25rem clamp(1.25rem, 1.8vw, 2rem);
+   border-top: 1px solid var(--line);
+}
+
+.steps h4 {
+   font-weight: 560;
+}
+
+.steps p {
+   max-width: 19rem;
+   margin-top: 0.25rem;
+   color: var(--soft);
+}
+
 .project-invoice-app,
 .project-filterpass {
    grid-column: span 6;
+}
+
+.project-clipfarm img {
+   object-position: 50% 38%;
 }
 
 .project-let-go {
@@ -135,6 +159,10 @@
    .project-m365 {
       grid-column: 1 / -1;
    }
+
+   .steps {
+      grid-template-columns: 1fr 1fr;
+   }
 }
 
 @media (max-width: 700px) {
@@ -148,5 +176,10 @@
 
    .project-clipfarm h3 {
       font-size: 3.25rem;
+   }
+
+   .steps {
+      grid-template-columns: 1fr;
+      gap: 1rem;
    }
 }

@@ -13,8 +13,8 @@ export const STORY: StoryChapter[] = [
    {
       title: "It started with a brick phone.",
       text: "I grew up in a remote village where the internet was barely a thing. While everyone else seemed to have the latest smartphone, I was setting high scores in Snake and Space Invaders.",
-      frames: FRAMES.hero,
-      size: 1080,
+      frames: FRAMES.heroSmall,
+      size: 720,
       from: 1,
       to: 0.1,
    },
@@ -45,9 +45,19 @@ export const STORY: StoryChapter[] = [
 ];
 
 export const RESPONSIBILITIES = [
-   "Delivered technical support for 30+ client environments, resolving hardware, software, and network issues.",
-   "Managed client servers, automated tasks, and optimized IT processes to enhance efficiency.",
-   "Led on-site deployments and troubleshooting for new systems, networks, and infrastructure rollouts.",
-   "Built and deployed custom client software as part of internal projects.",
-   "Produced a hardware/IT lifecycle forecast report for a client to guide upgrades and budgeting.",
+   "I built and shipped M365 Reports, a desktop app that writes licence reports for clients.",
+   "I support more than 30 client environments, from hardware and servers to networks.",
+   "I lead on-site rollouts of new systems, and fix what breaks along the way.",
+];
+
+export const EDUCATION = [
+   {
+      title: "Computing Science (Honours), AI major",
+      place: "University of Technology Sydney, 2024 to 2027",
+   },
+   { title: "Dean's List", place: "Western Sydney University" },
+   {
+      title: "Certificate III in IT (Networking)",
+      place: "TAFE NSW",
+   },
 ];

@@ -100,7 +100,7 @@
    transition: clip-path 1s calc(0.2s + var(--at) * 0.06s) var(--ease);
 }
 
-.bars span:last-child {
+.bars .is-busiest {
    background: var(--red);
    color: var(--ink);
 }

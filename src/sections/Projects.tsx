@@ -2,7 +2,7 @@ import OutLink from "../components/OutLink";
 import { PROJECTS, type Project } from "../data/projects";
 
 const Panel = ({ project }: { project: Project }) => {
-   const { id, title, image, alt, lead, detail, tools, role, links } = project;
+   const { id, title, image, alt, lead, detail, tools, role, links, steps } = project;
 
    return (
       <article id={id} className={`panel project project-${id}`} data-reveal>
@@ -23,6 +23,16 @@ const Panel = ({ project }: { project: Project }) => {
                </p>
             )}
          </div>
+         {steps && (
+            <ol className="steps">
+               {steps.map((step) => (
+                  <li key={step.title}>
+                     <h4>{step.title}</h4>
+                     <p>{step.text}</p>
+                  </li>
+               ))}
+            </ol>
+         )}
       </article>
    );
 };
