@@ -1,0 +1,152 @@
+.projects {
+   padding: var(--space) var(--edge) 0;
+}
+
+.project-grid {
+   display: grid;
+   grid-template-columns: repeat(12, 1fr);
+   gap: var(--gap);
+   margin-top: clamp(2.5rem, 5vw, 5rem);
+}
+
+.project {
+   display: flex;
+   flex-direction: column;
+   grid-column: span 4;
+   transition: opacity 0.9s var(--ease), translate 0.9s var(--ease), border-color 0.3s;
+}
+
+.project:hover {
+   border-color: #3a4548;
+}
+
+.project-media {
+   aspect-ratio: 16 / 11;
+   overflow: clip;
+   background: #040607;
+}
+
+.project-media img {
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+   transition: scale 1.2s var(--ease);
+}
+
+.project:hover img {
+   scale: 1.04;
+}
+
+.project-copy {
+   display: grid;
+   gap: 0.75rem;
+   align-content: start;
+   padding: clamp(1.25rem, 1.8vw, 2rem);
+}
+
+.project-role {
+   color: var(--red);
+   font-size: var(--small);
+   font-weight: 520;
+}
+
+.project-detail {
+   max-width: 34rem;
+   color: var(--soft);
+}
+
+.project .links {
+   padding-top: 0.25rem;
+}
+
+.project-clipfarm {
+   grid-column: 1 / -1;
+}
+
+.project-clipfarm .project-media {
+   aspect-ratio: 2.05;
+}
+
+.project-clipfarm h3 {
+   font-size: var(--large);
+   line-height: 0.95;
+   letter-spacing: -0.045em;
+}
+
+.project-clipfarm .lead {
+   font-size: var(--title);
+   line-height: 1.15;
+   letter-spacing: -0.02em;
+}
+
+.project-invoice-app,
+.project-filterpass {
+   grid-column: span 6;
+}
+
+.project-let-go {
+   grid-column: 1 / -1;
+}
+
+.project-m365 {
+   grid-column: span 4;
+}
+
+@media (min-width: 1000px) {
+   .project-clipfarm .project-copy {
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: var(--gap);
+   }
+
+   .project-clipfarm h3 {
+      grid-column: 1 / 6;
+      grid-row: 1 / 4;
+   }
+
+   .project-clipfarm .project-copy > :not(h3) {
+      grid-column: 7 / -1;
+   }
+
+   .project-let-go {
+      flex-direction: row-reverse;
+   }
+
+   .project-let-go .project-media {
+      flex: 0 0 64%;
+      aspect-ratio: auto;
+   }
+
+   .project-let-go .project-copy {
+      flex: 1;
+      align-content: end;
+   }
+
+   .project-let-go h3 {
+      font-size: var(--large);
+      margin-bottom: auto;
+   }
+}
+
+@media (max-width: 999px) {
+   .project {
+      grid-column: span 6;
+   }
+
+   .project-m365 {
+      grid-column: 1 / -1;
+   }
+}
+
+@media (max-width: 700px) {
+   .project-grid .project {
+      grid-column: 1 / -1;
+   }
+
+   .project-clipfarm .project-media {
+      aspect-ratio: 1.3;
+   }
+
+   .project-clipfarm h3 {
+      font-size: 3.25rem;
+   }
+}

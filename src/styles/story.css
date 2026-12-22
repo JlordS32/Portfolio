@@ -1,0 +1,119 @@
+.story {
+   padding: var(--space) var(--edge) 0;
+}
+
+.chapters {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: var(--gap);
+   margin-top: clamp(2rem, 3.5vw, 3.5rem);
+}
+
+.chapter {
+   display: flex;
+   flex-direction: column;
+}
+
+.chapter canvas {
+   width: min(100%, 30rem);
+   height: auto;
+   margin-inline: auto;
+}
+
+.chapter-copy {
+   display: grid;
+   gap: 0.75rem;
+   padding: clamp(1.25rem, 1.8vw, 2rem);
+}
+
+.chapter-copy p {
+   max-width: 34rem;
+   color: var(--soft);
+}
+
+.chapter-button {
+   position: absolute;
+   inset: 0;
+   cursor: pointer;
+}
+
+.story.is-pinned {
+   height: 420svh;
+   padding: calc(var(--space) * 0.6) 0 0;
+}
+
+.is-pinned .story-stage {
+   position: sticky;
+   top: 0;
+   display: flex;
+   flex-direction: column;
+   height: 100svh;
+   min-height: 36rem;
+   padding: 4.5rem var(--edge) var(--edge);
+}
+
+.is-pinned .chapters {
+   display: flex;
+   flex: 1;
+   min-height: 0;
+}
+
+.is-pinned .chapter {
+   flex: 1 1 0;
+   min-width: 0;
+   transition: flex-grow 0.9s var(--ease), background-color 0.9s;
+}
+
+.is-pinned .chapter.is-active {
+   flex-grow: 5;
+   background: var(--panel-lit);
+}
+
+.is-pinned .chapter canvas {
+   position: absolute;
+   top: 50%;
+   left: 50%;
+   width: auto;
+   height: 74%;
+   max-width: none;
+   translate: -50% -50%;
+   opacity: 0.32;
+   transition: height 0.9s var(--ease), left 0.9s var(--ease), opacity 0.9s;
+}
+
+.is-pinned .is-active canvas {
+   left: 68%;
+   height: 112%;
+   mask-image: linear-gradient(to right, transparent 8%, #000 34% 88%, transparent);
+   opacity: 1;
+}
+
+.is-pinned .chapter-copy {
+   position: absolute;
+   inset: auto auto 0 0;
+   width: 26rem;
+   opacity: 0;
+   translate: 0 1rem;
+   transition: opacity 0.25s, translate 0.5s var(--ease);
+}
+
+.is-pinned .is-active .chapter-copy {
+   opacity: 1;
+   translate: 0 0;
+   transition: opacity 0.6s 0.35s, translate 0.8s 0.35s var(--ease);
+}
+
+.is-pinned .chapter-copy h3 {
+   font-size: clamp(1.75rem, 1.2rem + 1.7vw, 3rem);
+   line-height: 1.02;
+}
+
+.is-pinned .chapter-button:hover {
+   background: rgb(255 255 255 / 0.05);
+}
+
+@media (max-width: 700px) {
+   .chapters {
+      grid-template-columns: 1fr;
+   }
+}

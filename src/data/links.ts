@@ -6,12 +6,13 @@ export const RESUME =
 export const PROFILES = [
    { label: "GitHub", href: "https://github.com/jlords32" },
    { label: "LinkedIn", href: "https://www.linkedin.com/in/jlords32/" },
+   { label: "Hugging Face", href: "https://huggingface.co/Jlords32" },
    { label: "itch.io", href: "https://jlords32.itch.io" },
 ];
 
 export const SECTIONS = [
-   { label: "Projects", href: "#projects" },
+   { label: "Work", href: "#projects" },
    { label: "Story", href: "#about" },
-   { label: "Work", href: "#work" },
+   { label: "Experience", href: "#work" },
    { label: "Contact", href: "#contact" },
 ];

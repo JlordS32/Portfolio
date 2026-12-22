@@ -4,12 +4,14 @@ import { RESUME, SECTIONS } from "../data/links";
 const Header = () => {
    const [isOpen, setIsOpen] = useState(false);
    const [isAway, setIsAway] = useState(false);
+   const [isAtTop, setIsAtTop] = useState(true);
    const close = () => setIsOpen(false);
 
    useEffect(() => {
       let last = window.scrollY;
       const follow = () => {
          const { scrollY } = window;
+         setIsAtTop(scrollY < 60);
          if (Math.abs(scrollY - last) < 8) return;
          setIsAway(scrollY > last && scrollY > 120);
          last = scrollY;
@@ -42,9 +44,14 @@ const Header = () => {
       </>
    );
 
+   const state = [
+      isAway && !isOpen ? "is-away" : "",
+      isAtTop || isOpen ? "" : "is-solid",
+   ].join(" ");
+
    return (
       <>
-         <header className={`header ${isAway && !isOpen ? "is-away" : ""}`}>
+         <header className={`header ${state}`}>
             <a href="/" className="wordmark">
                Jaylou Rasonabe
             </a>

@@ -1,0 +1,246 @@
+.hero {
+   --p: 0;
+   height: 220svh;
+}
+
+.hero-stage {
+   position: sticky;
+   top: 0;
+   height: 100svh;
+   min-height: 34rem;
+   overflow: clip;
+}
+
+.hero-name {
+   position: absolute;
+   top: 3.25rem;
+   left: calc(var(--edge) - 0.01em);
+   display: flex;
+   font-size: var(--name);
+   font-weight: 620;
+   line-height: 0.98;
+   letter-spacing: -0.055em;
+   white-space: nowrap;
+   transform: translateY(calc(var(--p) * -12svh));
+}
+
+.hero-name span {
+   animation: letter-in 1.1s var(--ease) both;
+}
+
+.hero-name span:nth-child(2) { animation-delay: 0.05s; }
+.hero-name span:nth-child(3) { animation-delay: 0.1s; }
+.hero-name span:nth-child(4) { animation-delay: 0.15s; }
+.hero-name span:nth-child(5) { animation-delay: 0.2s; }
+.hero-name span:nth-child(6) { animation-delay: 0.25s; }
+
+@keyframes letter-in {
+   from {
+      opacity: 0;
+      transform: translateY(0.35em);
+   }
+}
+
+.hero-stage::after {
+   content: "";
+   position: absolute;
+   inset: auto 0 0;
+   height: 38%;
+   background: linear-gradient(to top, var(--ink) 4%, transparent);
+   pointer-events: none;
+}
+
+.hero-object {
+   position: absolute;
+   left: 50%;
+   bottom: -25svh;
+   width: min(118svh, 82vw);
+   mask-image: linear-gradient(to right, transparent, #000 14% 86%, transparent);
+   height: auto;
+   translate: -50% 0;
+   transform: scale(calc(1 + var(--p) * 0.35));
+   animation: object-in 1.4s 0.15s var(--ease) backwards;
+   pointer-events: none;
+}
+
+@keyframes object-in {
+   from {
+      opacity: 0;
+      translate: -50% 12%;
+   }
+}
+
+.hero-copy {
+   position: absolute;
+   z-index: 1;
+   inset: auto var(--edge) var(--edge);
+   display: flex;
+   align-items: flex-end;
+   justify-content: space-between;
+   gap: 2rem;
+   opacity: calc(1 - var(--p) * 2.2);
+}
+
+.hero-copy h1 {
+   font-size: clamp(1.75rem, 1.2rem + 1.7vw, 3rem);
+   line-height: 1.05;
+}
+
+.hero-side {
+   display: grid;
+   justify-items: start;
+   gap: 1.25rem;
+   max-width: 19.5rem;
+}
+
+.statement {
+   padding: var(--space) var(--edge) 0;
+}
+
+.statement-text {
+   --p: 0;
+   max-width: 25em;
+   margin-inline: auto;
+   font-size: clamp(1.625rem, 1.1rem + 2vw, 3rem);
+   font-weight: 520;
+   line-height: 1.16;
+   letter-spacing: -0.028em;
+   text-indent: 3em;
+}
+
+.statement-text span {
+   opacity: clamp(0.22, calc((var(--p) - 0.15 - var(--at) * 0.35) * 12), 1);
+}
+
+.statement .small-title {
+   margin-top: calc(var(--space) * 0.8);
+}
+
+.skills {
+   display: grid;
+   grid-template-columns: repeat(5, 1fr);
+   gap: 2.5rem var(--gap);
+   margin-top: 2rem;
+}
+
+.skills li {
+   display: grid;
+   grid-template-rows: subgrid;
+   grid-row: span 3;
+   gap: 0.75rem;
+   padding-top: 1.125rem;
+   border-top: 1px solid var(--line);
+   position: relative;
+}
+
+.skills li::before {
+   content: "";
+   position: absolute;
+   inset: -1px 0 auto;
+   height: 2px;
+   background: var(--red);
+   transform: scaleX(0);
+   transform-origin: left;
+   transition: transform 0.6s var(--ease);
+}
+
+.skills li:hover::before,
+.skills li:focus-within::before {
+   transform: scaleX(1);
+}
+
+.skills li > p:nth-child(2) {
+   max-width: 15rem;
+   color: var(--soft);
+}
+
+.skill-projects {
+   display: grid;
+   align-content: start;
+   padding-top: 1.5rem;
+}
+
+.skill-projects a {
+   justify-self: start;
+   padding-block: 0.25rem;
+   transition: color 0.2s, transform 0.4s var(--ease);
+}
+
+.skill-projects a:hover {
+   color: var(--red);
+   transform: translateX(6px);
+}
+
+@media (max-width: 1100px) {
+   .skills {
+      grid-template-columns: repeat(3, 1fr);
+   }
+}
+
+@media (max-width: 800px) {
+   :root {
+      --name: 34.2vw;
+   }
+
+   .hero {
+      height: 170svh;
+   }
+
+   .hero-object {
+      bottom: auto;
+      top: 15svh;
+      width: min(128vw, 66svh);
+   }
+
+   .hero-stage::after {
+      height: 58%;
+      background: linear-gradient(to top, var(--ink) 34%, transparent);
+   }
+
+   .hero-copy {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+   }
+
+   .hero-side {
+      gap: 1rem;
+      max-width: 24rem;
+   }
+
+   .statement-text {
+      text-indent: 1.5em;
+   }
+
+   .skills {
+      grid-template-columns: 1fr 1fr;
+   }
+}
+
+@media (max-width: 480px) {
+   .skills {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+   }
+
+   .skills li {
+      grid-template: auto 1fr / 1.35fr 1fr;
+      grid-row: auto;
+      gap: 0.375rem 1.25rem;
+   }
+
+   .skill-projects {
+      grid-area: 1 / 2 / 3 / 3;
+      padding-top: 0;
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .hero {
+      height: 100svh;
+   }
+
+   .statement-text span {
+      opacity: 1;
+   }
+}

@@ -2,9 +2,9 @@
 
 My portfolio: https://jaylou.me
 
-The name, brick phone, laptop and the rest are one set of cubes that reshapes as you scroll, drawn with Three.js. The opening screen is also a playable game of Snake.
+The brick phone, the laptop and the project scenes are 3D models rendered in Blender. The moving ones are short image sequences drawn on a canvas as you scroll, so they look the same on every phone and computer without needing a graphics card. There is a playable game of Snake at the bottom.
 
-React, TypeScript, Vite, Tailwind CSS and Three.js.
+React, TypeScript, Vite and Tailwind CSS.
 
 ```
 npm ci
