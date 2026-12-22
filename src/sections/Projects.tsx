@@ -2,16 +2,16 @@ import type { CSSProperties } from "react";
 import Tilt from "../components/Tilt";
 import { PROJECTS, type Project } from "../data/projects";
 
-const Picture = ({ images, alt, layout }: Project) =>
+const Picture = ({ images, alt, layout, size: [width, height] }: Project) =>
    images.length > 1 ? (
       <Tilt className={layout}>
          {images.map((image, index) => (
-            <img key={image} src={image} alt={index ? "" : alt} />
+            <img key={image} src={image} alt={index ? "" : alt} width={width} height={height} />
          ))}
       </Tilt>
    ) : (
       <Tilt>
-         <img src={images[0]} alt={alt} loading="lazy" />
+         <img src={images[0]} alt={alt} width={width} height={height} loading="lazy" />
       </Tilt>
    );
 

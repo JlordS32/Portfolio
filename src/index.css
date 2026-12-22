@@ -380,6 +380,7 @@
 .tilt img {
    display: block;
    width: 100%;
+   height: auto;
    filter: grayscale(calc(1 - var(--colour)));
 }
 
