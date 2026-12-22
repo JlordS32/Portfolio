@@ -1,7 +1,10 @@
 import Card from "../../../components/Card";
 import DashboardApp from "../../../assets/img/pds.png";
 import MagiPlant from "../../../assets/img/magiplant.png";
-import Audiophile from "../../../assets/img/audiophile.png";
+import InvoiceApp from "../../../assets/img/invoice-app.webp";
+import FilterPass from "../../../assets/img/filterpass.webp";
+import FatigueSense from "../../../assets/img/fatiguesense.webp";
+import LetGo from "../../../assets/img/let-go.webp";
 import CodeIcon from "../../../assets/icons/code.svg?react";
 import GlobeIcon from "../../../assets/icons/globe.svg?react";
 import { ImageZoom } from "@/components/ui/shadcn-io/image-zoom";
@@ -19,6 +22,84 @@ type Project = {
 const Projects = () => {
    const projects: Project[] = [
       {
+         title: "Invoice App",
+         description:
+            "An invoicing workspace for freelancers and small studios. Create and track invoices, keep a client directory, see what is overdue, and design the invoice template your clients receive.\n\n The React frontend talks to a separate Express and SQLite API that I designed with validated requests, database migrations and an automated test suite.",
+         techStack: [
+            "React",
+            "TypeScript",
+            "Tailwind CSS",
+            "TanStack Query",
+            "Express",
+            "SQLite",
+            "Drizzle ORM",
+            "Vitest",
+         ],
+         imageUrl: InvoiceApp,
+         src: "https://github.com/JlordS32/invoice-app",
+      },
+      {
+         title: "FilterPass",
+         description:
+            "A mobile app that listens to live audio and scores how likely the voice is to be an AI deepfake. A team research project: I built most of the app, including a native Android module that captures microphone and call audio, and the pipeline that benchmarks our detection model against published ones.\n\n Audio streams to a backend over WebSockets and the score updates in real time.",
+         techStack: [
+            "React Native",
+            "Expo",
+            "TypeScript",
+            "Kotlin",
+            "WebSockets",
+            "PyTorch",
+         ],
+         imageUrl: FilterPass,
+         src: "https://github.com/MeNMaHomies/filterpass-mobile",
+      },
+      {
+         title: "FatigueSense",
+         description:
+            "Real-time mental fatigue monitoring through a webcam, with no wearables. I lead the project: computer vision models read the eyes, mouth and posture, and a recurrent network turns the last 30 seconds into a focus score.\n\n I also built the landing page, with a waitlist and feedback forms backed by Supabase.",
+         techStack: [
+            "Python",
+            "PyTorch",
+            "MediaPipe",
+            "YOLO",
+            "React",
+            "Supabase",
+            "Vercel",
+         ],
+         imageUrl: FatigueSense,
+         src: "https://github.com/Fatigue-Sense/fatigue-sense",
+         live: "https://fatiguesense-landing.vercel.app",
+      },
+      {
+         title: "Let Go",
+         description:
+            "A one-thumb climbing game that runs in the browser and on Android. Hold to swing around a star, let go at the right moment, and stay above the rising water.\n\n Designed by me and built with AI coding tools in plain JavaScript, with no game engine. It has an online leaderboard and automated players that test the difficulty.",
+         techStack: [
+            "JavaScript",
+            "Canvas",
+            "Android",
+            "Supabase",
+            "Playwright",
+         ],
+         imageUrl: LetGo,
+         live: "https://jlords32.itch.io/let-go",
+      },
+      {
+         title: "Magiplant",
+         description:
+            "Originally conceived during a 36-hour game jam, Magi Plant is an ambitious genre-bending project that fuses Tower Defense strategy with Roguelike progression and Idle game mechanics. As the Team Lead for a group of three, I directed the technical vision and engineered the core systems in Unity.\n\n The gameplay centers on a fantasy living core mechanic: players utilise a Day/Night cycle to farm 'Sun' and 'Water' resources, strengthening their central tree and boosting passive generation rates before defending against infinite, procedurally escalating waves of enemies by night.\n\n Below is a demo submitted to gamejam, however the current progress of the game is far ahead!",
+         techStack: [
+            "Unity Engine",
+            "C#",
+            "Unity UI Toolkit",
+            "A* Pathfinding",
+            "2D Tilemaps",
+         ],
+         imageUrl: MagiPlant,
+         src: "https://github.com/MeNMaHomies/MagiPlant",
+         live: "https://jlords32.itch.io/magiplant",
+      },
+      {
          title: "M365 Licence Dashboard & Report Generator",
          description:
             "A secure, standalone desktop application designed to streamline IT administrative tasks. Built to replace manual reporting processes, this tool interfaces directly with the Microsoft Graph API to fetch real-time Microsoft 365 license and user data.\n\n The application features a responsive dashboard that visualizes usage metrics and automates the generation of client-facing reports, reducing manual workload.",
@@ -33,37 +114,6 @@ const Projects = () => {
             "Fernet",
          ],
          imageUrl: DashboardApp,
-         src: "https://github.com/JlordS32/Dashboard_App/tree/main",
-      },
-      {
-         title: "Magiplant",
-         description:
-            "Originally conceived during a 36-hour game jam, Magi Plant is an ambitious genre-bending project that fuses Tower Defense strategy with Roguelike progression and Idle game mechanics. As the Team Lead for a group of three, I directed the technical vision and engineered the core systems in Unity.\n\n The gameplay centers on a fantasy living core mechanic: players utilise a Day/Night cycle to farm 'Sun' and 'Water' resources, strengthening their central tree and boosting passive generation rates before defending against infinite, procedurally escalating waves of enemies by night.\n\n Below is a demo submitted to gamejam, however the current progress of the game is far ahead!",
-         techStack: [
-            "Unity Engine",
-            "C#",
-            "Unity UI Toolkit",
-            "A* Pathfinding",
-            "2D Tilemaps",
-         ],
-         imageUrl: MagiPlant,
-         src: "https://github.com/JlordS32/MagiPlant",
-         live: "https://jlords32.itch.io/magiplant",
-      },
-      {
-         title: "Audiophile E-commerce Website",
-         description:
-            "A visually engaging, multi-page e-commerce platform built as a high-fidelity solution to a Frontend Mentor challenge. This fully responsive application simulates a complete user journey, featuring product category pages, a functional shopping cart with global state management, and a validated checkout form.\n\n It leverages modern React patterns and libraries to deliver smooth transitions, toast notifications, and a polished user experience across all devices.",
-         techStack: [
-            "React",
-            "TypeScript",
-            "Vite",
-            "CSS modules",
-            "React Router",
-         ],
-         imageUrl: Audiophile,
-         src: "https://github.com/jlords32/audiophile-e-commerce-website",
-         live: "https://audiophile-website-navy.vercel.app/",
       },
    ];
 
@@ -139,7 +189,10 @@ const Projects = () => {
                                        href={project.live}
                                        target="_blank"
                                        rel="noopener noreferrer"
-                                       className="inline-flex items-center mt-4 text-gray-400 hover:underline ml-4"
+                                       className={cn(
+                                          "inline-flex items-center mt-6 text-gray-400 hover:underline",
+                                          project.src && "ml-4"
+                                       )}
                                     >
                                        <GlobeIcon className="w-6 h-6" />
                                     </a>
