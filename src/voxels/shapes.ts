@@ -9,6 +9,20 @@ const DOT = 0.42;
 
 export const CELL = 3;
 
+const coarseTextShape = (lines: string[], scale: number): Shape => {
+   const { cells, width, height } = textCells(lines);
+   return {
+      voxels: cells.map(([x, y]) => [
+         (x - (width - 1) / 2) * scale,
+         ((height - 1) / 2 - y) * scale,
+         0,
+         scale * 0.95,
+      ]),
+      width: width * scale,
+      height: height * scale,
+   };
+};
+
 const textShape = (lines: string[], scale: number, depth: number): Shape => {
    const { cells, width, height } = textCells(lines);
    const voxels: Voxel[] = [];
@@ -30,7 +44,15 @@ const textShape = (lines: string[], scale: number, depth: number): Shape => {
 };
 
 const SCREEN_SNAKE = new Set([
-   "4,23", "5,23", "6,23", "7,23", "7,22", "7,21", "8,21", "9,21", "10,21",
+   "4,23",
+   "5,23",
+   "6,23",
+   "7,23",
+   "7,22",
+   "7,21",
+   "8,21",
+   "9,21",
+   "10,21",
    "4,20",
 ]);
 
@@ -47,7 +69,8 @@ const phone = (): Shape => {
          const cornerX = Math.min(x, width - 1 - x);
          const cornerY = Math.min(y, height - 1 - y);
          if (cornerX + cornerY < 2) continue;
-         const isRim = cornerX === 0 || cornerY === 0 || cornerX + cornerY === 2;
+         const isRim =
+            cornerX === 0 || cornerY === 0 || cornerX + cornerY === 2;
          const isScreen = x > 2 && x < 12 && y > 18 && y < 26;
          const isKeypad = x > 1 && x < 13 && y > 1 && y < 14;
 
@@ -55,7 +78,12 @@ const phone = (): Shape => {
          else {
             place(x, y, 0, isScreen || isKeypad ? 0 : FULL);
             if (isScreen)
-               place(x, y, depth - 1, SCREEN_SNAKE.has(`${x},${y}`) ? FULL : 0.16);
+               place(
+                  x,
+                  y,
+                  depth - 1,
+                  SCREEN_SNAKE.has(`${x},${y}`) ? FULL : 0.16,
+               );
             else place(x, y, depth - 1, isKeypad ? 0 : FULL);
          }
       }
@@ -66,13 +94,22 @@ const phone = (): Shape => {
             for (let y = 0; y < 2; y++)
                place(2 + column * 4 + x, 2 + row * 3 + y, depth - 1, FULL);
    for (let x = 5; x < 10; x++) place(x, 15.5, depth, FULL);
-   for (let y = 31; y < 33; y++) for (let x = 6; x < 9; x++) place(x, y, depth, FULL);
+   for (let y = 31; y < 33; y++)
+      for (let x = 6; x < 9; x++) place(x, y, depth, FULL);
 
    return { voxels, width, height };
 };
 
 const PROMPT = new Set([
-   "6,14", "7,13", "8,12", "7,11", "6,10", "11,10", "12,10", "13,10", "14,10",
+   "6,14",
+   "7,13",
+   "8,12",
+   "7,11",
+   "6,10",
+   "11,10",
+   "12,10",
+   "13,10",
+   "14,10",
 ]);
 
 const laptop = (): Shape => {
@@ -93,7 +130,12 @@ const laptop = (): Shape => {
       for (let y = 0; y < lid; y++) {
          const isRim = x === 0 || x === width - 1 || y === 0 || y === lid - 1;
          const size = isRim || PROMPT.has(`${x},${y + 3}`) ? FULL : 0.16;
-         voxels.push([left, -10 + y * Math.cos(lean), -7 - y * Math.sin(lean), size]);
+         voxels.push([
+            left,
+            -10 + y * Math.cos(lean),
+            -7 - y * Math.sin(lean),
+            size,
+         ]);
       }
    }
 
@@ -145,11 +187,16 @@ const network = (): Shape => {
 export const nameLines = (isNarrow: boolean) =>
    isNarrow ? ["JAY", "LOU"] : ["JAYLOU"];
 
-export const createShapes = (isNarrow: boolean): Shape[] => [
-   textShape(nameLines(isNarrow), CELL, 3),
-   phone(),
-   laptop(),
-   textShape(["HELLO", "WORLD"], 3, 2),
-   network(),
-   textShape([";)"], 6, 6),
-];
+export const createShapes = (isNarrow: boolean, isCoarse: boolean): Shape[] => {
+   const text = (lines: string[], scale: number, depth: number) =>
+      isCoarse ? coarseTextShape(lines, scale) : textShape(lines, scale, depth);
+
+   return [
+      text(nameLines(isNarrow), CELL, 3),
+      phone(),
+      laptop(),
+      text(["HELLO", "WORLD"], 3, 2),
+      network(),
+      text([";)"], 6, 6),
+   ];
+};
