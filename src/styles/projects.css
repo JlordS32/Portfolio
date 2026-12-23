@@ -345,6 +345,7 @@
    }
 
    .steps,
+   .project-let-go .quiet,
    .project:has(.button[href]) .quiet {
       display: none;
    }

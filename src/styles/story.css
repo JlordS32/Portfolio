@@ -55,7 +55,7 @@
 }
 
 .story.is-pinned {
-   height: 250svh;
+   height: 190svh;
    padding: calc(var(--space) * 0.6) 0 0;
 }
 
@@ -78,6 +78,7 @@
 .is-pinned .chapter {
    flex: 1 1 0;
    min-width: 0;
+   background: #182124;
    transition: flex-grow 0.9s var(--ease), background-color 0.9s;
 }
 
@@ -94,15 +95,13 @@
    height: 74%;
    max-width: none;
    translate: -50% -50%;
-   opacity: 0.6;
-   transition: height 0.9s var(--ease), left 0.9s var(--ease), opacity 0.9s;
+   transition: height 0.9s var(--ease), left 0.9s var(--ease);
 }
 
 .is-pinned .is-active canvas {
    left: 71%;
    height: 112%;
    mask-image: linear-gradient(to right, transparent 8%, #000 34% 88%, transparent);
-   opacity: 1;
 }
 
 .is-pinned .chapter-copy {
@@ -127,10 +126,6 @@
 
 .is-pinned .chapter:not(.is-active):hover {
    flex-grow: 1.25;
-}
-
-.is-pinned .chapter:not(.is-active):hover canvas {
-   opacity: 1;
 }
 
 .chapter-progress {
