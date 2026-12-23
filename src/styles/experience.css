@@ -8,6 +8,8 @@
 .portrait {
    grid-column: 1 / 5;
    grid-row: 1 / 4;
+   align-self: start;
+   aspect-ratio: 4 / 5;
    overflow: clip;
    background: var(--panel);
    border-radius: var(--round);
@@ -27,6 +29,37 @@
 
 .job .lead {
    margin-top: 1.5rem;
+}
+
+.job .lead {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: space-between;
+   gap: 0.25rem 2rem;
+}
+
+.job strong {
+   font-weight: 560;
+}
+
+.job .lead span {
+   color: var(--soft);
+   font-size: var(--text);
+}
+
+.job-figure {
+   display: grid;
+   grid-template-columns: auto minmax(0, 18rem);
+   gap: 1.25rem;
+   align-items: center;
+   justify-content: start;
+   margin-top: 1.75rem;
+}
+
+.job-figure strong {
+   font-size: var(--large);
+   line-height: 1;
+   letter-spacing: -0.05em;
 }
 
 .job ul {
@@ -87,6 +120,10 @@
    .experience > * {
       grid-column: 1 / -1;
       grid-row: auto;
+   }
+
+   .portrait {
+      width: min(100%, 24rem);
    }
 
    .education ul {

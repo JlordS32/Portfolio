@@ -52,6 +52,10 @@
 }
 
 .skill-projects a {
+   text-decoration: underline;
+   text-decoration-color: #5a676a;
+   text-decoration-thickness: 1px;
+   text-underline-offset: 0.3em;
    padding-block: 0.5rem;
    transition: color 0.2s;
 }
@@ -94,6 +98,10 @@
 }
 
 @media (max-width: 900px) {
+   .skills li {
+      grid-template-rows: auto 1fr;
+   }
+
    .skills h3,
    .skills li > p:nth-child(2) {
       grid-column: 1 / 8;

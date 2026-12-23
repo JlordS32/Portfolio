@@ -6,9 +6,10 @@ type ClipProps = {
    poster: string;
    label: string;
    hasSound?: boolean;
+   startsAt?: number;
 };
 
-const Clip = ({ src, poster, label, hasSound = false }: ClipProps) => {
+const Clip = ({ src, poster, label, hasSound = false, startsAt = 0 }: ClipProps) => {
    const videoRef = useRef<HTMLVideoElement>(null);
    const [isLoud, setIsLoud] = useState(false);
    const [isPaused, setIsPaused] = useState(false);
@@ -22,14 +23,15 @@ const Clip = ({ src, poster, label, hasSound = false }: ClipProps) => {
       }
       const watcher = new IntersectionObserver(
          ([{ isIntersecting }]) => {
-            if (isIntersecting) video.play().catch(() => {});
-            else video.pause();
+            if (!isIntersecting) return video.pause();
+            if (video.muted && video.currentTime < startsAt) video.currentTime = startsAt;
+            video.play().catch(() => {});
          },
          { threshold: 0.35 },
       );
       watcher.observe(video);
       return () => watcher.disconnect();
-   }, [isPaused, isStill]);
+   }, [isPaused, isStill, startsAt]);
 
    const toggleSound = () => {
       const video = videoRef.current!;

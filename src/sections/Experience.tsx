@@ -16,7 +16,10 @@ const Experience = () => (
       <div className="job" data-reveal>
          <h2>Experience</h2>
          <p className="lead">
-            IT Support Technician at{" "}
+            <strong>IT Support Technician</strong>
+            <span>January 2023 to now, alongside my degree</span>
+         </p>
+         <p>
             <a
                className="link"
                href="https://pacificdata.solutions/"
@@ -25,7 +28,10 @@ const Experience = () => (
             >
                Pacific Data Solutions
             </a>
-            , since January 2023, alongside my degree.
+         </p>
+         <p className="job-figure">
+            <strong>30+</strong> client environments supported, from hardware and servers to
+            networks.
          </p>
          <ul>
             {RESPONSIBILITIES.map((item) => (

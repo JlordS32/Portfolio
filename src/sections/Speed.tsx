@@ -6,7 +6,7 @@ const BUSIEST = Math.max(...CLIPFARM_COMMITS);
 const Speed = () => (
    <section id="speed" className="speed">
       <div className="section-head" data-reveal>
-         <h2>Fast, cheap and tested</h2>
+         <h2>Fast, lean and tested</h2>
          <p>
             I decide what to build and how it fits together. AI writes code
             alongside me, and automated tests check it.
@@ -18,7 +18,8 @@ const Speed = () => (
                <p className="figure">10 days</p>
                <h3>ClipFarm, from first commit to working app</h3>
                <p>
-                  Backend and web app together, about 40,000 lines of code.
+                  Backend and web app together. All the AI help came from one
+                  ordinary Claude Pro plan.
                </p>
             </div>
             <figure>
@@ -43,13 +44,6 @@ const Speed = () => (
                </figcaption>
             </figure>
          </article>
-         <article className="panel speed-plan" data-reveal>
-            <p className="figure">1 Claude Pro plan</p>
-            <div>
-               <h3>All the AI help ClipFarm needed</h3>
-               <p>One ordinary subscription, no big AI bill.</p>
-            </div>
-         </article>
          <article className="panel speed-tests" data-reveal>
             <p className="figure">700+ tests</p>
             <div>
@@ -64,16 +58,6 @@ const Speed = () => (
                <p>
                   It took about 100M AI tokens, and 97% of what the AI read came
                   from cache, at a fraction of the price.
-               </p>
-            </div>
-         </article>
-         <article className="panel speed-choice" data-reveal>
-            <p className="figure">1 database</p>
-            <div>
-               <h3>For ClipFarm's data and its job queue</h3>
-               <p>
-                  A separate queue service would be one more thing to run and break.
-                  PostgreSQL already keeps every job safe through a crash.
                </p>
             </div>
          </article>

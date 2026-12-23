@@ -45,7 +45,23 @@
    padding: clamp(1.25rem, 1.8vw, 2rem);
 }
 
+.project-name {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: baseline;
+   justify-content: space-between;
+   gap: 0.375rem 1rem;
+}
+
+.credit {
+   grid-column: 1 / -1;
+   padding: 0 clamp(1.25rem, 1.8vw, 2rem) 1.25rem;
+   color: var(--soft);
+   font-size: 0.8125rem;
+}
+
 .project-role {
+   color: var(--soft);
    font-weight: 540;
 }
 
@@ -143,7 +159,7 @@
    grid-column: span 6;
 }
 
-@media (min-width: 1000px) {
+@media (min-width: 1100px) {
    .project-clipfarm {
       display: grid;
       grid-template-columns: 66% 1fr;
@@ -171,30 +187,25 @@
       align-content: end;
    }
 
+   .project-clipfarm .project-name,
+   .project-let-go .project-name {
+      flex-direction: column;
+   }
+
    .project-clipfarm h3,
    .project-let-go h3 {
-      margin-bottom: auto;
       font-size: clamp(2.5rem, 1.4rem + 2.6vw, 4.25rem);
       line-height: 0.95;
       letter-spacing: -0.045em;
    }
 }
 
-@media (max-width: 999px) {
-   .project {
-      grid-column: span 6;
-   }
-
-   .project-invoice-app {
+@media (max-width: 1099px) {
+   .project-grid .project-clipfarm,
+   .project-grid .project-let-go {
       grid-column: 1 / -1;
    }
 
-   .steps {
-      grid-template-columns: 1fr 1fr;
-   }
-}
-
-@media (max-width: 700px) {
    .project-grid .project-media:has(video) {
       flex: none;
       aspect-ratio: auto;
@@ -219,18 +230,49 @@
       background: #20282b;
    }
 
-   .project-grid .project {
+   .project {
+      grid-column: span 6;
+   }
+
+   .project-invoice-app {
       grid-column: 1 / -1;
    }
 
    .steps {
       grid-template-columns: 1fr 1fr;
-      gap: 1rem;
+   }
+}
+
+@media (max-width: 700px) {
+   .project-grid .project {
+      grid-column: 1 / -1;
    }
 
-   .project-fatiguesense .quiet,
-   .project-magiplant .quiet,
-   .project-invoice-app .quiet {
+   .project-grid :is(.project-fatiguesense, .project-magiplant, .project-invoice-app) {
+      display: grid;
+      grid-template-columns: 38% 1fr;
+   }
+
+   :is(.project-fatiguesense, .project-magiplant, .project-invoice-app) .project-media {
+      height: 100%;
+      aspect-ratio: auto;
+   }
+
+   :is(.project-fatiguesense, .project-magiplant, .project-invoice-app) .project-copy {
+      gap: 0.375rem;
+      padding: 1rem 1rem 0.5rem;
+   }
+
+   :is(.project-fatiguesense, .project-magiplant, .project-invoice-app) .lead {
+      font-size: 1rem;
+   }
+
+   :is(.project-fatiguesense, .project-magiplant, .project-invoice-app) :is(.project-detail, .quiet) {
       display: none;
+   }
+
+   .steps {
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
    }
 }

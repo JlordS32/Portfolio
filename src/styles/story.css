@@ -134,11 +134,25 @@
 
 @media (max-width: 700px) {
    .chapter canvas {
-      width: 76%;
-      margin-block: -1.5rem -2.5rem;
+      width: 100%;
+      margin-block: -3rem -4.5rem;
+      mask-image: linear-gradient(#000 62%, transparent 84%);
    }
 
    .chapters {
       grid-template-columns: 1fr;
+   }
+}
+
+@media (max-width: 1240px) {
+   .is-pinned .is-active canvas {
+      top: 34%;
+      left: 62%;
+      height: 78%;
+      mask-image: linear-gradient(#000 70%, transparent);
+   }
+
+   .is-pinned .chapter-copy {
+      width: min(26rem, 100%);
    }
 }

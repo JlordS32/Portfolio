@@ -12,8 +12,9 @@ export type Project = {
    id: string;
    title: string;
    image: string;
-   video?: { src: string; hasSound?: boolean };
+   video?: { src: string; hasSound?: boolean; startsAt?: number };
    note?: string;
+   credit?: string;
    proof?: { figure: string; text: string };
    role: string;
    lead: string;
@@ -29,12 +30,12 @@ export const PROJECTS: Project[] = [
       id: "clipfarm",
       title: "ClipFarm",
       image: clipfarmPoster,
-      video: { src: clipfarmTrailer, hasSound: true },
-      note: "Some app screens use sample data. Stream footage: Kai Cenat Live on YouTube. Not affiliated with or endorsed by Kai Cenat.",
+      video: { src: clipfarmTrailer, hasSound: true, startsAt: 8.2 },
+      credit: "Some app screens use sample data. Stream footage: Kai Cenat Live on YouTube. Not affiliated with or endorsed by Kai Cenat.",
       role: "Solo build, open source",
       lead: "Turns long streams into short vertical clips.",
       detail:
-         "It finds the moments worth keeping, then cuts and captions them. I built the Python backend and the web app. AI can pick the cut, but code checks every answer.",
+         "I built the Python backend and the web app. AI can pick the cut, but code checks every answer.",
       tools: "Python, FastAPI, PostgreSQL, FFmpeg, React, TypeScript",
       alt: "ClipFarm trailer",
       links: [
@@ -52,7 +53,7 @@ export const PROJECTS: Project[] = [
          },
          {
             title: "Recover",
-            text: "A crash never loses a job or runs it twice at once.",
+            text: "PostgreSQL holds the job queue, so a crash never loses work.",
          },
          {
             title: "Approve",
@@ -65,10 +66,6 @@ export const PROJECTS: Project[] = [
       title: "M365 Reports",
       image: m365,
       role: "Built at my day job",
-      proof: {
-         figure: "Data to PDF",
-         text: "in one app, in place of putting each client report together by hand.",
-      },
       lead: "Microsoft 365 licence reports without the manual work.",
       detail:
          "Built for Pacific Data Solutions, the IT company I work for. It pulls licence data from the Microsoft Graph API, charts it, and writes the PDF report a client receives.",
@@ -84,7 +81,7 @@ export const PROJECTS: Project[] = [
       role: "Team research, mobile and benchmarking",
       proof: {
          figure: "About 90%",
-         text: "accurate on 148,176 test clips. The best published model reached 94%, at over three times the size.",
+         text: "accurate on 148,176 test clips. The best published model got 94%, at over three times the size.",
       },
       lead: "Catches AI deepfake voices in live audio.",
       detail:

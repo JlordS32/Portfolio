@@ -35,6 +35,7 @@
 }
 
 .speed-days {
+   grid-row: 1 / 3;
    grid-column: span 2;
 }
 
@@ -108,13 +109,17 @@
    clip-path: inset(0);
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1000px) {
    .speed-grid {
       grid-template-columns: 1fr 1fr;
    }
+
+   .speed-days {
+      grid-row: auto;
+   }
 }
 
-@media (max-width: 800px) {
+@media (max-width: 700px) {
    .speed-grid .speed-days {
       flex-direction: column;
    }
@@ -122,15 +127,17 @@
    .speed-days > div {
       flex: none;
    }
-}
 
-@media (max-width: 560px) {
-   .speed-grid {
-      grid-template-columns: 1fr;
+   .speed-grid .figure {
+      font-size: 2rem;
+   }
+
+   .speed-grid .speed-days .figure {
+      padding-bottom: 1.5rem;
+      font-size: 4rem;
    }
 
    .speed-grid .panel {
-      grid-column: auto;
       gap: 1.25rem;
    }
 }

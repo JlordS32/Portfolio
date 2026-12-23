@@ -1,6 +1,6 @@
 .hero {
    --p: 0;
-   height: 220svh;
+   height: 185svh;
 }
 
 .hero-stage {
@@ -130,7 +130,13 @@
 }
 
 .statement-text span {
-   opacity: clamp(0.22, calc((var(--p) - 0.15 - var(--at) * 0.35) * 12), 1);
+   opacity: clamp(0.36, calc((var(--p) - 0.15 - var(--at) * 0.35) * 12), 1);
+}
+
+@media (max-width: 1240px) {
+   .hero-object {
+      left: 47%;
+   }
 }
 
 @media (max-width: 800px) {
@@ -139,7 +145,7 @@
    }
 
    .hero {
-      height: 170svh;
+      height: 145svh;
    }
 
    .hero-object {

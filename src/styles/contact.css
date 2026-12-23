@@ -94,7 +94,6 @@
 
 .snake-board .button {
    position: absolute;
-   bottom: 16%;
    background: var(--ink);
    color: var(--paper);
 }
