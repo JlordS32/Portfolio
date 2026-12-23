@@ -40,7 +40,7 @@ const Experience = () => (
          </ul>
       </div>
       <div className="education" data-reveal>
-         <h2 className="small-title">Education</h2>
+         <h2 className="small-title">Education and awards</h2>
          <ul>
             {EDUCATION.map(({ title, place }) => (
                <li key={title}>
