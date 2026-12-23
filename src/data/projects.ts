@@ -1,6 +1,7 @@
 import fatiguesense from "../assets/scenes/fatiguesense.webp";
 import filterpass from "../assets/scenes/filterpass.webp";
-import hotelWifi from "../assets/scenes/hotel-wifi.webp";
+import hotelWifi from "../assets/cases/hotel-wifi.webp";
+import hotelWifiSmall from "../assets/scenes/hotel-wifi.webp";
 import invoiceApp from "../assets/scenes/invoice-app.webp";
 import m365 from "../assets/scenes/m365.webp";
 import magiplant from "../assets/scenes/magiplant.webp";
@@ -13,6 +14,7 @@ export type Project = {
    id: string;
    title: string;
    image: string;
+   small?: string;
    video?: { src: string; hasTrailer?: boolean; startsAt?: number; endsAt?: number };
    credit?: string;
    hasCase?: boolean;
@@ -42,8 +44,7 @@ export const PROJECTS: Project[] = [
       tools: "Python, FastAPI, PostgreSQL, FFmpeg, React, TypeScript",
       alt: "ClipFarm trailer",
       links: [
-         { label: "Backend code", href: "https://github.com/JlordS32/clipfarm-backend" },
-         { label: "Web app code", href: "https://github.com/JlordS32/clipfarm-night-studio" },
+         { label: "Code", href: "https://github.com/JlordS32/clipfarm-backend" },
       ],
       steps: [
          {
@@ -69,6 +70,7 @@ export const PROJECTS: Project[] = [
       hasCase: true,
       title: "Hotel Wi-Fi",
       image: hotelWifi,
+      small: hotelWifiSmall,
       role: "Led the build at my IT job",
       lead: "Creates a Wi-Fi login for every hotel guest.",
       proof: {

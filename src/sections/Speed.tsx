@@ -34,7 +34,11 @@ const Speed = () => (
                      />
                   ))}
                </div>
-               <figcaption>{CLIPFARM_TOTAL} changes, day by day</figcaption>
+               <figcaption>
+                  <span>Day 1</span>
+                  <span>{CLIPFARM_TOTAL} updates</span>
+                  <span>Day 10</span>
+               </figcaption>
             </figure>
          </article>
          <article className="panel" data-reveal>

@@ -73,7 +73,7 @@
    grid-column: 1 / -1;
    padding: 0 clamp(1.25rem, 1.8vw, 2rem) 1.25rem;
    color: var(--soft);
-   font-size: 0.8125rem;
+   font-size: 0.875rem;
 }
 
 .project-role {
@@ -113,8 +113,43 @@
 }
 
 .project-clipfarm,
+.project-hotel-wifi,
 .project-let-go {
    grid-column: 1 / -1;
+}
+
+.project-m365,
+.project-filterpass {
+   grid-column: span 6;
+}
+
+.project-hotel-wifi {
+   background: var(--red);
+   border-color: var(--red);
+   color: var(--ink);
+}
+
+.project-hotel-wifi:hover {
+   border-color: var(--red);
+}
+
+.project-hotel-wifi .project-role,
+.project-hotel-wifi .proof strong {
+   color: var(--ink);
+}
+
+.project-hotel-wifi .button {
+   background: var(--ink);
+   color: var(--paper);
+}
+
+.project-hotel-wifi .button:hover {
+   background: var(--paper);
+   color: var(--ink);
+}
+
+.project-hotel-wifi :focus-visible {
+   outline-color: var(--ink);
 }
 
 .project-media:has(video) {
@@ -193,21 +228,31 @@
 
    .project-clipfarm video {
       height: auto;
-      aspect-ratio: 16 / 9;
-   }
-
-   .project-clipfarm .clip-controls {
-      position: static;
-      padding: 0.875rem clamp(1.25rem, 1.8vw, 2rem) 0;
-   }
-
-   .project-clipfarm .clip-pause {
-      background: #20282b;
+      aspect-ratio: 1.95;
    }
 
    .project-clipfarm .steps {
       grid-column: 1 / -1;
-      margin-top: clamp(1.25rem, 1.8vw, 2rem);
+   }
+
+   .project-hotel-wifi {
+      display: grid;
+      grid-template-columns: 1fr 58%;
+   }
+
+   .project-hotel-wifi .project-media {
+      order: 1;
+      display: grid;
+      align-items: center;
+      aspect-ratio: auto;
+      margin: clamp(1.25rem, 1.8vw, 2rem);
+      background: #12181a;
+      border-radius: 0.75rem;
+   }
+
+   .project-hotel-wifi .project-media img {
+      height: auto;
+      object-fit: contain;
    }
 
    .project-let-go {
@@ -236,6 +281,7 @@
    }
 
    .project-clipfarm h3,
+   .project-hotel-wifi h3,
    .project-let-go h3 {
       font-size: clamp(2.5rem, 1.4rem + 2.6vw, 4.25rem);
       line-height: 0.95;
@@ -245,6 +291,7 @@
 
 @media (max-width: 1099px) {
    .project-grid .project-clipfarm,
+   .project-grid .project-hotel-wifi,
    .project-grid .project-let-go {
       grid-column: 1 / -1;
    }
@@ -257,7 +304,7 @@
 
    .project-media video {
       height: auto;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 1.95;
    }
 
    .project-let-go .project-media video {
@@ -277,7 +324,6 @@
       grid-column: span 6;
    }
 
-   .project-filterpass,
    .project-magiplant {
       grid-column: 1 / -1;
    }
@@ -309,10 +355,6 @@
 
    .project .links {
       padding-top: 0;
-   }
-
-   .credit {
-      font-size: 0.75rem;
    }
 
    .project-let-go .clip-controls {

@@ -1,4 +1,4 @@
-import clipfarm from "../assets/cases/clipfarm-review-small.webp";
+import filterpass from "../assets/cases/filterpass-live.webp";
 import fatiguesense from "../assets/scenes/fatiguesense.webp";
 import hotelWifi from "../assets/scenes/hotel-wifi.webp";
 import m365 from "../assets/scenes/m365.webp";
@@ -7,9 +7,9 @@ import letGo from "../assets/video/let-go.webp";
 export const SKILLS = [
    {
       title: "AI systems",
-      image: clipfarm,
-      isWhole: false,
-      shows: "ClipFarm, reviewing a finished clip",
+      image: filterpass,
+      isWhole: true,
+      shows: "FilterPass, warning about a cloned voice",
       text: "Agents, computer vision and audio models built into a working product.",
       projects: [
          { label: "ClipFarm", href: "#clipfarm" },

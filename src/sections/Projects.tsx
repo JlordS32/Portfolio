@@ -7,7 +7,7 @@ import { PROJECTS, type Project } from "../data/projects";
 const FEATURED_COUNT = 5;
 
 const Panel = ({ project }: { project: Project }) => {
-   const { id, title, image, alt, lead, detail, tools, role, links, steps, video, credit, proof, hasCase, award } =
+   const { id, title, image, small, alt, lead, detail, tools, role, links, steps, video, credit, proof, hasCase, award } =
       project;
 
    return (
@@ -16,7 +16,10 @@ const Panel = ({ project }: { project: Project }) => {
             {video ? (
                <Clip poster={image} label={alt} {...video} />
             ) : (
-               <img src={image} alt={alt} width="1600" height="1100" loading="lazy" />
+               <picture>
+                  {small && <source media="(max-width: 1099px)" srcSet={small} />}
+                  <img src={image} alt={alt} width="1600" height="1100" loading="lazy" />
+               </picture>
             )}
             {award && <p className="award">{award}</p>}
          </div>

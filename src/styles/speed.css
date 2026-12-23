@@ -70,6 +70,8 @@
 }
 
 .speed-days figcaption {
+   display: flex;
+   justify-content: space-between;
    padding-top: 0.75rem;
    color: #414a4c;
    font-size: var(--small);

@@ -19,7 +19,7 @@
 }
 
 .skills h3 {
-   transition: color 0.3s, translate 0.5s var(--ease);
+   transition: color 0.3s;
 }
 
 .skills li p:first-child {
@@ -42,6 +42,10 @@
    padding-block: 0.625rem;
    font-weight: inherit;
    transition: color 0.2s;
+}
+
+.skill-projects a:focus-visible {
+   outline-offset: -2px;
 }
 
 .skill-projects a:hover {
@@ -81,6 +85,7 @@
 
 .skill-preview .is-whole {
    object-fit: contain;
+   padding: 1.25rem;
    object-position: center;
 }
 
@@ -92,7 +97,6 @@
 @media (min-width: 901px) {
    .skills .is-active h3 {
       color: var(--red);
-      translate: 0.5rem 0;
    }
 }
 
@@ -103,8 +107,14 @@
    padding: var(--space) var(--side) 0;
 }
 
-.process > h2 {
+.process > div {
+   display: grid;
    grid-column: 1 / 5;
+   gap: 1.5rem;
+   justify-items: start;
+}
+
+.process h2 {
    max-width: 8em;
    font-size: clamp(1.75rem, 1.2rem + 1.7vw, 3rem);
    line-height: 1.02;
@@ -115,7 +125,6 @@
    grid-column: 5 / -1;
    grid-template-columns: repeat(3, 1fr);
    gap: 1.75rem 2rem;
-   align-self: center;
 }
 
 .process h3 {
@@ -136,7 +145,7 @@
       display: none;
    }
 
-   .process > h2,
+   .process > div,
    .process ol {
       grid-column: 1 / -1;
    }
