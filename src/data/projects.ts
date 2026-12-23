@@ -84,7 +84,7 @@ export const PROJECTS: Project[] = [
       id: "m365",
       hasCase: true,
       proof: {
-         figure: "Manual job replaced",
+         figure: "No more hand-built reports",
          text: "Live licence data goes in and a PDF for the client comes out.",
       },
       title: "M365 Reports",

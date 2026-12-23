@@ -184,3 +184,42 @@
       margin-top: 2.5rem;
    }
 }
+
+.tools summary {
+   list-style: none;
+   pointer-events: none;
+}
+
+.tools summary::-webkit-details-marker {
+   display: none;
+}
+
+@media (max-width: 800px) {
+   .tools summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 3rem;
+      border-block: 1px solid var(--line);
+      cursor: pointer;
+      pointer-events: auto;
+   }
+
+   .tools summary::after {
+      content: "+";
+      font-size: 1.75rem;
+      line-height: 1;
+   }
+
+   .tools[open] summary::after {
+      content: "-";
+   }
+
+   .tools dl {
+      margin-top: 0;
+   }
+
+   .tools dl div:first-child {
+      border-top: 0;
+   }
+}

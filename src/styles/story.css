@@ -55,7 +55,7 @@
 }
 
 .story.is-pinned {
-   height: 330svh;
+   height: 250svh;
    padding: calc(var(--space) * 0.6) 0 0;
 }
 
