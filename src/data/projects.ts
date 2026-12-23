@@ -1,5 +1,7 @@
 import fatiguesense from "../assets/scenes/fatiguesense.webp";
 import filterpass from "../assets/scenes/filterpass.webp";
+import hotelWifi from "../assets/cases/hotel-wifi.webp";
+import hotelWifiSmall from "../assets/scenes/hotel-wifi.webp";
 import invoiceApp from "../assets/scenes/invoice-app.webp";
 import m365 from "../assets/scenes/m365.webp";
 import magiplant from "../assets/scenes/magiplant.webp";
@@ -12,14 +14,16 @@ export type Project = {
    id: string;
    title: string;
    image: string;
-   video?: { src: string; hasSound?: boolean; startsAt?: number };
-   note?: string;
+   small?: string;
+   video?: { src: string; hasTrailer?: boolean; startsAt?: number; endsAt?: number };
    credit?: string;
+   hasCase?: boolean;
+   award?: string;
    proof?: { figure: string; text: string };
    role: string;
    lead: string;
-   detail: string;
-   tools: string;
+   detail?: string;
+   tools?: string;
    alt: string;
    links: { label: string; href: string }[];
    steps?: { title: string; text: string }[];
@@ -28,9 +32,10 @@ export type Project = {
 export const PROJECTS: Project[] = [
    {
       id: "clipfarm",
+      hasCase: true,
       title: "ClipFarm",
       image: clipfarmPoster,
-      video: { src: clipfarmTrailer, hasSound: true, startsAt: 1.6 },
+      video: { src: clipfarmTrailer, hasTrailer: true, startsAt: 23, endsAt: 35 },
       credit: "Some app screens use sample data. Stream footage: Kai Cenat Live on YouTube. Not affiliated with or endorsed by Kai Cenat.",
       role: "Solo build, open source",
       lead: "Turns long streams into short vertical clips.",
@@ -39,13 +44,12 @@ export const PROJECTS: Project[] = [
       tools: "Python, FastAPI, PostgreSQL, FFmpeg, React, TypeScript",
       alt: "ClipFarm trailer",
       links: [
-         { label: "Backend code", href: "https://github.com/JlordS32/clipfarm-backend" },
-         { label: "Web app code", href: "https://github.com/JlordS32/clipfarm-night-studio" },
+         { label: "Code", href: "https://github.com/JlordS32/clipfarm-backend" },
       ],
       steps: [
          {
             title: "Find",
-            text: "By loudness, most replayed graph and chat.",
+            text: "By loudness, replays and chat.",
          },
          {
             title: "Cut",
@@ -62,36 +66,48 @@ export const PROJECTS: Project[] = [
       ],
    },
    {
+      id: "hotel-wifi",
+      hasCase: true,
+      title: "Hotel Wi-Fi",
+      image: hotelWifi,
+      small: hotelWifiSmall,
+      role: "Led the build at my IT job",
+      lead: "Creates a Wi-Fi login for every hotel guest.",
+      proof: {
+         figure: "Live at 2 hotels",
+         text: "A browser extension passes on the guest's details, so nobody types them in by hand.",
+      },
+      alt: "Diagram: a browser extension passes on the guest details, the Wi-Fi app makes the account, Active Directory and RADIUS check the login, and the guest is online",
+      links: [],
+   },
+   {
       id: "m365",
+      hasCase: true,
+      proof: {
+         figure: "No more hand-built reports",
+         text: "Live licence data goes in and a PDF for the client comes out.",
+      },
       title: "M365 Reports",
       image: m365,
       role: "Built at my IT job",
       lead: "Microsoft 365 licence reports without the manual work.",
-      detail:
-         "A desktop app for Pacific Data Solutions, the IT company I worked for. It pulls licence data from the Microsoft Graph API, charts it, and writes the PDF report a client receives.",
-      tools: "Python, Plotly Dash, Flask, Pandas, Microsoft Graph API",
-      alt: "M365 Reports dashboard with a licence chart, using sample data",
-      note: "Made for work, so the code stays private.",
+      alt: "Bar chart of Microsoft 365 licences assigned by product, with sample data",
       links: [],
    },
    {
       id: "filterpass",
+      hasCase: true,
+      award: "Runner-up, Best Project Idea 2026",
       title: "FilterPass",
       image: filterpass,
-      role: "Team research, mobile and benchmarking",
+      role: "Led a team of three",
       proof: {
          figure: "About 90%",
-         text: "accurate on 148,176 test clips. The best published model got 94%, at over three times the size.",
+         text: "accurate on 148,176 test clips, with a model under a third the size of the best one.",
       },
       lead: "Catches AI deepfake voices in live audio.",
-      detail:
-         "I built most of the mobile app, including the Android module that captures call audio, and the benchmark pipeline.",
-      tools: "React Native, Expo, TypeScript, Kotlin, WebSockets, PyTorch",
-      alt: "FilterPass flagging a likely synthetic voice, next to its session report, with demo data",
-      links: [
-         { label: "App code", href: "https://github.com/MeNMaHomies/filterpass-mobile" },
-         { label: "Benchmark code", href: "https://github.com/MeNMaHomies/filterpass-benchmark" },
-      ],
+      alt: "FilterPass scoring a voice 0.87, likely synthetic, with demo data",
+      links: [],
    },
    {
       id: "let-go",
@@ -101,7 +117,7 @@ export const PROJECTS: Project[] = [
       role: "Core game built in 3 hours",
       lead: "A one-thumb climbing game.",
       detail:
-         "Swing round a star, let go on the gold, stay above the water. I designed it and built it with AI coding tools, in plain JavaScript with no engine. Automated players test how hard it is.",
+         "Swing round a star, let go on the gold, stay above the water. I designed it, built it with AI coding tools, and had automated players test how hard it is.",
       tools: "JavaScript, Canvas, Android, Supabase, Playwright",
       alt: "Let Go gameplay",
       links: [
@@ -116,27 +132,11 @@ export const PROJECTS: Project[] = [
       role: "Team lead",
       lead: "Reads mental fatigue through a webcam.",
       detail:
-         "I built the model training pipelines, the live demo and the landing page. The eye model scores 98% on our own test images and 89% on public ones. Still in development.",
-      tools: "Python, PyTorch, MediaPipe, YOLO, React, Supabase",
+         "I built the model training, the live demo and the landing page. Still in development.",
       alt: "FatigueSense landing page",
       links: [
          { label: "Visit the site", href: "https://fatiguesense-landing.vercel.app" },
          { label: "Code", href: "https://github.com/Fatigue-Sense/fatigue-sense" },
-      ],
-   },
-   {
-      id: "magiplant",
-      title: "MagiPlant",
-      image: magiplant,
-      role: "Team lead, game programmer",
-      lead: "Tower defence that began at a 36-hour game jam.",
-      detail:
-         "Farm by day, defend your tree by night. I led a team of three and built the core systems, including the enemy pathfinding.",
-      tools: "Unity, C#, Unity UI Toolkit, A* pathfinding, 2D tilemaps",
-      alt: "MagiPlant with towers along a lit path",
-      links: [
-         { label: "Play the jam demo", href: "https://jlords32.itch.io/magiplant" },
-         { label: "Code", href: "https://github.com/MeNMaHomies/MagiPlant" },
       ],
    },
    {
@@ -146,12 +146,25 @@ export const PROJECTS: Project[] = [
       role: "Solo build, full stack",
       lead: "Invoicing for freelancers and small studios.",
       detail:
-         "Track invoices, clients and what is overdue, and design the invoice your clients receive. Built with its own API, database and automated tests.",
-      tools: "React, TypeScript, Tailwind CSS, TanStack Query, Express, SQLite, Drizzle ORM",
+         "A React web app with its own API, database and automated tests.",
       alt: "Invoice App showing totals and a list of invoices",
       links: [
          { label: "App code", href: "https://github.com/JlordS32/invoice-app" },
          { label: "API code", href: "https://github.com/JlordS32/invoice-app-backend" },
+      ],
+   },
+   {
+      id: "magiplant",
+      title: "MagiPlant",
+      image: magiplant,
+      role: "Team lead, game programmer",
+      lead: "Tower defence that began at a 36-hour game jam.",
+      detail:
+         "I led a team of three and built the core systems in Unity.",
+      alt: "MagiPlant with towers along a lit path",
+      links: [
+         { label: "Play the jam demo", href: "https://jlords32.itch.io/magiplant" },
+         { label: "Code", href: "https://github.com/MeNMaHomies/MagiPlant" },
       ],
    },
 ];

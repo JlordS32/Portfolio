@@ -1,38 +1,54 @@
-import { PROCESS, SKILLS } from "../data/skills";
+import { useState } from "react";
+import OutLink from "../components/OutLink";
+import { SKILLS } from "../data/skills";
 
-const Services = () => (
-   <section className="services">
-      <div className="section-head" data-reveal>
-         <h2>What I can build for you</h2>
-         <p>One person from the first sketch to the finished thing.</p>
-      </div>
-      <ul className="skills" data-reveal>
-         {SKILLS.map(({ title, text, projects }) => (
-            <li key={title}>
-               <h3>{title}</h3>
-               <p>{text}</p>
-               <p className="skill-projects">
-                  {projects.map(({ label, href }) => (
-                     <a key={label} href={href}>
-                        {label}
-                     </a>
+const SkillLink = ({ label, href }: { label: string; href: string }) =>
+   href.startsWith("#") ? <a href={href}>{label}</a> : <OutLink label={label} href={href} />;
+
+const Services = () => {
+   const [active, setActive] = useState(0);
+
+   return (
+      <section className="services">
+         <h2 data-reveal>What I can build for you</h2>
+         <div className="services-grid">
+            <ul className="skills" data-reveal>
+               {SKILLS.map(({ title, text, projects }, index) => (
+                  <li
+                     key={title}
+                     className={index === active ? "is-active" : ""}
+                     onPointerEnter={() => setActive(index)}
+                     onFocus={() => setActive(index)}
+                  >
+                     <h3>{title}</h3>
+                     <div>
+                        <p>{text}</p>
+                        <p className="skill-projects">
+                           {projects.map(({ label, href }) => (
+                              <SkillLink key={label} label={label} href={href} />
+                           ))}
+                        </p>
+                     </div>
+                  </li>
+               ))}
+            </ul>
+            <div className="panel skill-preview" aria-hidden="true">
+               <div>
+                  {SKILLS.map(({ title, image, isWhole }, index) => (
+                     <img
+                        key={title}
+                        src={image}
+                        alt=""
+                        loading="lazy"
+                        className={`${index === active ? "is-active" : ""} ${isWhole ? "is-whole" : ""}`}
+                     />
                   ))}
-               </p>
-            </li>
-         ))}
-      </ul>
-      <div className="panel process" data-reveal>
-         <h3>How a freelance project goes</h3>
-         <ol>
-            {PROCESS.map(({ title, text }) => (
-               <li key={title}>
-                  <h4>{title}</h4>
-                  <p>{text}</p>
-               </li>
-            ))}
-         </ol>
-      </div>
-   </section>
-);
+               </div>
+               <p>{SKILLS[active].shows}</p>
+            </div>
+         </div>
+      </section>
+   );
+};
 
 export default Services;

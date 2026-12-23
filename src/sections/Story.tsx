@@ -1,4 +1,5 @@
 import { useCallback, useRef, useState } from "react";
+import Swipe from "../components/Swipe";
 import { STORY } from "../data/story";
 import { useIsNarrow, useIsStill } from "../hooks/useMotion";
 import { useScrollProgress } from "../hooks/useScrollProgress";
@@ -40,7 +41,7 @@ const Story = () => {
                <h2>From a brick phone to AI</h2>
                <p>How a kid with no internet ended up building with it.</p>
             </div>
-            <div className="swipe chapters">
+            <Swipe className="chapters" label="Story chapters">
                {STORY.map((chapter, index) => (
                   <Chapter
                      key={chapter.title}
@@ -52,7 +53,7 @@ const Story = () => {
                      onSelect={() => select(index)}
                   />
                ))}
-            </div>
+            </Swipe>
          </div>
       </section>
    );
