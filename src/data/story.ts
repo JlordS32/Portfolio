@@ -59,7 +59,7 @@ export const EDUCATION = [
       title: "Computing Science (Honours), AI major",
       place: "University of Technology Sydney, 2024 to 2027",
    },
-   { title: "Dean's List", place: "Western Sydney University, before UTS" },
+   { title: "Dean's List, twice", place: "UTS in 2025, and Western Sydney University before that" },
    {
       title: "Certificate III in IT (Networking)",
       place: "TAFE NSW",
