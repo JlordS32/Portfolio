@@ -24,6 +24,7 @@ export type Case = {
    flow?: { title: string; text: string }[];
    parts: { title: string; text: string; isKey?: boolean }[];
    links: { label: string; href: string }[];
+   hasQuote?: boolean;
 };
 
 export const CASES: Case[] = [
@@ -237,6 +238,7 @@ export const CASES: Case[] = [
             text: "A working research project, with the app and the benchmark both on GitHub. The judges at USYD Coding Fest 2026 named it runner-up for Best Project Idea.",
          },
       ],
+      hasQuote: true,
       links: [
          { label: "App code", href: "https://github.com/MeNMaHomies/filterpass-mobile" },
          { label: "Benchmark code", href: "https://github.com/MeNMaHomies/filterpass-benchmark" },
