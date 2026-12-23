@@ -40,7 +40,7 @@ const Story = () => {
                <h2>From a brick phone to AI</h2>
                <p>How a kid with no internet ended up building with it.</p>
             </div>
-            <div className="chapters">
+            <div className="swipe chapters">
                {STORY.map((chapter, index) => (
                   <Chapter
                      key={chapter.title}

@@ -1,12 +1,13 @@
 import { useEffect, type RefObject } from "react";
 
-type Mode = "pinned" | "passing";
+type Mode = "pinned" | "passing" | "leaving";
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
 const measure = (element: HTMLElement, mode: Mode) => {
    const { top, height } = element.getBoundingClientRect();
    const view = window.innerHeight;
+   if (mode === "leaving") return clamp(-top / Math.max(1, height));
    return mode === "pinned"
       ? clamp(-top / Math.max(1, height - view))
       : clamp((view - top) / (view + height));

@@ -147,6 +147,10 @@
 }
 
 @media (max-width: 560px) {
+   .contact-panel {
+      gap: 2rem;
+   }
+
    .footer .links {
       display: grid;
       grid-template-columns: 1fr 1fr;
