@@ -60,6 +60,7 @@ export const EDUCATION = [
       place: "University of Technology Sydney, 2025 to 2027",
    },
    { title: "Dean's List, twice", place: "UTS (2025) and Western Sydney University (2024)" },
+   { title: "USYD Coding Fest 2026", place: "Runner-up, Best Project Idea, for FilterPass" },
    {
       title: "Certificate III in IT (Networking)",
       place: "TAFE NSW",
