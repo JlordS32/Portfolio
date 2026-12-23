@@ -3,7 +3,7 @@ import OutLink from "../components/OutLink";
 import { PROJECTS, type Project } from "../data/projects";
 
 const Panel = ({ project }: { project: Project }) => {
-   const { id, title, image, alt, lead, detail, tools, role, links, steps, video, note } =
+   const { id, title, image, alt, lead, detail, tools, role, links, steps, video, note, proof } =
       project;
 
    return (
@@ -19,6 +19,11 @@ const Panel = ({ project }: { project: Project }) => {
             <h3>{title}</h3>
             <p className="project-role">{role}</p>
             <p className="lead">{lead}</p>
+            {proof && (
+               <p className="proof">
+                  <strong>{proof.figure}</strong> {proof.text}
+               </p>
+            )}
             <p className="project-detail">{detail}</p>
             <p className="quiet">{tools}</p>
             {note && <p className="quiet">{note}</p>}

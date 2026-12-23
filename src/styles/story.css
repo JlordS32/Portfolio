@@ -42,7 +42,7 @@
 }
 
 .story.is-pinned {
-   height: 420svh;
+   height: 330svh;
    padding: calc(var(--space) * 0.6) 0 0;
 }
 
@@ -120,11 +120,24 @@
    opacity: 1;
 }
 
+.chapter-progress {
+   position: absolute;
+   inset: auto 0 0;
+   height: 3px;
+   background: var(--red);
+   transform-origin: left;
+}
+
 .is-pinned .chapter-button:hover {
    background: rgb(255 255 255 / 0.05);
 }
 
 @media (max-width: 700px) {
+   .chapter canvas {
+      width: 76%;
+      margin-block: -1.5rem -2.5rem;
+   }
+
    .chapters {
       grid-template-columns: 1fr;
    }

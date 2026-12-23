@@ -26,7 +26,8 @@ const Contact = () => {
                <h2>Let's build something</h2>
                <div>
                   <p>
-                     Tell me what you want built and when you need it. {AVAILABILITY}
+                     Tell me what you want built and when you need it. I work in Sydney or
+                     remotely. {AVAILABILITY}
                   </p>
                   <p className="email">
                      <a ref={emailRef} href={`mailto:${EMAIL}`}>

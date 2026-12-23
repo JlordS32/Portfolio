@@ -14,6 +14,7 @@ export type Project = {
    image: string;
    video?: { src: string; hasSound?: boolean };
    note?: string;
+   proof?: { figure: string; text: string };
    role: string;
    lead: string;
    detail: string;
@@ -33,7 +34,7 @@ export const PROJECTS: Project[] = [
       role: "Solo build, open source",
       lead: "Turns long streams into short vertical clips.",
       detail:
-         "It scans a recording for the moments worth keeping, cuts and captions them, and waits for you to approve each one. I built both halves: a Python backend and the web app you review clips in. AI can choose the cut and write the title, but code checks every answer before it is used.",
+         "It finds the moments worth keeping, then cuts and captions them. I built the Python backend and the web app. AI can pick the cut, but code checks every answer.",
       tools: "Python, FastAPI, PostgreSQL, FFmpeg, React, TypeScript",
       alt: "ClipFarm trailer",
       links: [
@@ -43,19 +44,19 @@ export const PROJECTS: Project[] = [
       steps: [
          {
             title: "Find",
-            text: "Ranks moments by loudness, the most replayed graph and chat activity.",
+            text: "By loudness, most replayed graph and chat.",
          },
          {
             title: "Cut",
-            text: "Renders 1080 x 1920 clips with word by word captions and a webcam layout.",
+            text: "To vertical video, with word by word captions.",
          },
          {
             title: "Recover",
-            text: "Jobs are leased from PostgreSQL, so work survives a crash and is never done twice at once.",
+            text: "A crash never loses a job or runs it twice at once.",
          },
          {
             title: "Approve",
-            text: "You watch, trim or reject each clip. Nothing goes out without a yes.",
+            text: "Nothing goes out without your yes.",
          },
       ],
    },
@@ -64,9 +65,13 @@ export const PROJECTS: Project[] = [
       title: "M365 Reports",
       image: m365,
       role: "Built at my day job",
+      proof: {
+         figure: "Data to PDF",
+         text: "in one app, in place of putting each client report together by hand.",
+      },
       lead: "Microsoft 365 licence reports without the manual work.",
       detail:
-         "I built this desktop app for Pacific Data Solutions, the IT company I work for. It pulls licence and user data from the Microsoft Graph API, charts it on a dashboard, and writes the PDF report a client receives.",
+         "Built for Pacific Data Solutions, the IT company I work for. It pulls licence data from the Microsoft Graph API, charts it, and writes the PDF report a client receives.",
       tools: "Python, Plotly Dash, Flask, Pandas, Microsoft Graph API",
       alt: "M365 Reports dashboard with a licence chart, using sample data",
       note: "Made for work, so the code stays private.",
@@ -77,9 +82,13 @@ export const PROJECTS: Project[] = [
       title: "FilterPass",
       image: filterpass,
       role: "Team research, mobile and benchmarking",
+      proof: {
+         figure: "About 90%",
+         text: "accurate on 148,176 test clips. The best published model reached 94%, at over three times the size.",
+      },
       lead: "Catches AI deepfake voices in live audio.",
       detail:
-         "About 90% accurate on 148,176 test clips. The best published model we tested reached 94%, but ours is under a third of its size. I built most of the mobile app, including the native Android module that captures call audio, and the pipeline that ran those benchmarks.",
+         "I built most of the mobile app, including the Android module that captures call audio, and the benchmark pipeline.",
       tools: "React Native, Expo, TypeScript, Kotlin, WebSockets, PyTorch",
       alt: "FilterPass flagging a likely synthetic voice, next to its session report, with demo data",
       links: [
@@ -95,7 +104,7 @@ export const PROJECTS: Project[] = [
       role: "Core game built in 3 hours",
       lead: "A one-thumb climbing game.",
       detail:
-         "Hold to swing round a star, let go on the gold, and stay above the rising water. I designed it and built it with AI coding tools, in plain JavaScript with no engine. After that came the hardening, an online leaderboard and automated players that test how hard it is.",
+         "Swing round a star, let go on the gold, stay above the water. I designed it and built it with AI coding tools, in plain JavaScript with no engine. Automated players test how hard it is.",
       tools: "JavaScript, Canvas, Android, Supabase, Playwright",
       alt: "Let Go gameplay",
       links: [

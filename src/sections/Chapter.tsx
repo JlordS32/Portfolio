@@ -48,6 +48,12 @@ const Chapter = (props: ChapterProps) => {
             <h3>{title}</h3>
             <p>{text}</p>
          </div>
+         {isPinned && isActive && (
+            <span
+               className="chapter-progress"
+               style={{ transform: `scaleX(${progress})` }}
+            />
+         )}
          {isPinned && !isActive && (
             <button
                type="button"

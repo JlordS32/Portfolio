@@ -6,7 +6,7 @@
 }
 
 .portrait {
-   grid-column: 1 / 6;
+   grid-column: 1 / 5;
    grid-row: 1 / 4;
    overflow: clip;
    background: var(--panel);
@@ -18,10 +18,11 @@
    height: 100%;
    object-fit: cover;
    object-position: 40% 0;
+   filter: brightness(0.74) contrast(1.06);
 }
 
 .job {
-   grid-column: 7 / -1;
+   grid-column: 6 / -1;
 }
 
 .job .lead {
@@ -45,7 +46,7 @@
 
 .education,
 .tools {
-   grid-column: 7 / -1;
+   grid-column: 6 / -1;
    margin-top: 3.5rem;
 }
 

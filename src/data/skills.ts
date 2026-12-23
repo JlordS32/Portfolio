@@ -20,6 +20,7 @@ export const SKILLS = [
       title: "Software",
       text: "Internal tools and full-stack apps with a database, an API and tests.",
       projects: [
+         { label: "M365 Reports", href: "#m365" },
          { label: "Invoice App", href: "#invoice-app" },
          { label: "ClipFarm", href: "#clipfarm" },
       ],
@@ -28,6 +29,7 @@ export const SKILLS = [
       title: "Websites",
       text: "Landing pages and business sites, designed and built from scratch.",
       projects: [
+         { label: "This site", href: "https://github.com/JlordS32/Portfolio" },
          { label: "FatigueSense site", href: "https://fatiguesense-landing.vercel.app" },
       ],
    },

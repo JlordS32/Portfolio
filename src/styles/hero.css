@@ -52,7 +52,7 @@
 
 .hero-object {
    position: absolute;
-   left: 50%;
+   left: 53.5%;
    bottom: -25svh;
    width: min(165svh, 114vw);
    mask-image: linear-gradient(to right, transparent, #000 6% 94%, transparent);
@@ -82,7 +82,7 @@
 }
 
 .hero-copy h1 {
-   font-size: clamp(1.75rem, 1.2rem + 1.7vw, 3rem);
+   font-size: clamp(1.75rem, 1.05rem + 2.6vw, 4rem);
    line-height: 1.05;
 }
 
@@ -91,6 +91,22 @@
    justify-items: start;
    gap: 0.875rem;
    max-width: 23rem;
+}
+
+.hero-side {
+   position: relative;
+}
+
+.hero-side::before {
+   content: "";
+   position: absolute;
+   z-index: -1;
+   inset: -2rem -3rem -3rem;
+   background: radial-gradient(closest-side, rgb(4 6 7 / 0.85) 45%, transparent);
+}
+
+.hero .availability {
+   white-space: pre-line;
 }
 
 .availability {
@@ -128,7 +144,8 @@
 
    .hero-object {
       bottom: auto;
-      top: 12svh;
+      left: 50%;
+      top: 12.5svh;
       width: min(122vw, 60svh);
    }
 
@@ -141,10 +158,6 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 1rem;
-   }
-
-   .hero-extra {
-      display: none;
    }
 
    .hero-side {

@@ -46,14 +46,26 @@
 }
 
 .project-role {
-   color: var(--red);
-   font-size: 1rem;
    font-weight: 540;
 }
 
 .project-detail {
    max-width: 34rem;
    color: var(--soft);
+}
+
+.proof {
+   max-width: 30rem;
+   padding-block: 0.25rem;
+}
+
+.proof strong {
+   display: block;
+   color: var(--red);
+   font-size: clamp(1.75rem, 1.3rem + 1.3vw, 2.5rem);
+   font-weight: 560;
+   line-height: 1.1;
+   letter-spacing: -0.04em;
 }
 
 .project .links {
@@ -212,7 +224,13 @@
    }
 
    .steps {
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 1rem;
+   }
+
+   .project-fatiguesense .quiet,
+   .project-magiplant .quiet,
+   .project-invoice-app .quiet {
+      display: none;
    }
 }

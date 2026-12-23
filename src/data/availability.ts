@@ -7,5 +7,5 @@ export const STUDY_LINE = hasFinishedUni
    : "studying Computing Science (Honours) in AI at UTS";
 
 export const AVAILABILITY = hasFinishedUni
-   ? "Open to full-time developer and AI roles, and freelance projects. Sydney or remote."
-   : "Open to part-time and freelance work now, and full-time roles from the end of 2027. Sydney or remote.";
+   ? "Open to full-time developer and AI roles, and freelance projects."
+   : "Open to part-time and freelance work.\nFull-time from the end of 2027.";

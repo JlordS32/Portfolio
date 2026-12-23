@@ -140,6 +140,20 @@
    white-space: nowrap;
 }
 
+.email a {
+   display: inline-flex;
+   align-items: center;
+   min-height: 2.75rem;
+}
+
+@media (max-width: 560px) {
+   .footer .links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+   }
+}
+
 @media (max-width: 900px) {
    .contact-grid {
       grid-template-columns: 1fr;
