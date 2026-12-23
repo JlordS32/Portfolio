@@ -1,49 +1,43 @@
 import { useEffect, useRef, useState } from "react";
 import { useIsStill } from "../hooks/useMotion";
+import Trailer from "./Trailer";
 
 type ClipProps = {
    src: string;
    poster: string;
    label: string;
-   hasSound?: boolean;
+   hasTrailer?: boolean;
    startsAt?: number;
+   endsAt?: number;
 };
 
-const Clip = ({ src, poster, label, hasSound = false, startsAt = 0 }: ClipProps) => {
+const Clip = ({ src, poster, label, hasTrailer = false, startsAt = 0, endsAt }: ClipProps) => {
    const videoRef = useRef<HTMLVideoElement>(null);
-   const [isLoud, setIsLoud] = useState(false);
+   const [isWatching, setIsWatching] = useState(false);
    const [isPaused, setIsPaused] = useState(false);
    const isStill = useIsStill();
 
    useEffect(() => {
       const video = videoRef.current!;
-      if (isStill || isPaused) {
+      if (isStill || isPaused || isWatching) {
          video.pause();
          return;
       }
       const watcher = new IntersectionObserver(
          ([{ isIntersecting }]) => {
             if (!isIntersecting) return video.pause();
-            if (video.muted && video.currentTime < startsAt) video.currentTime = startsAt;
+            if (video.currentTime < startsAt) video.currentTime = startsAt;
             video.play().catch(() => {});
          },
          { threshold: 0.35 },
       );
       watcher.observe(video);
       return () => watcher.disconnect();
-   }, [isPaused, isStill, startsAt]);
+   }, [isPaused, isStill, isWatching, startsAt]);
 
-   const toggleSound = () => {
+   const repeat = () => {
       const video = videoRef.current!;
-      if (!isLoud) {
-         video.currentTime = 0;
-         setIsPaused(false);
-         video.muted = false;
-         video.play().catch(() => {});
-      } else {
-         video.muted = true;
-      }
-      setIsLoud(!isLoud);
+      if (endsAt && video.currentTime >= endsAt) video.currentTime = startsAt;
    };
 
    return (
@@ -55,13 +49,14 @@ const Clip = ({ src, poster, label, hasSound = false, startsAt = 0 }: ClipProps)
             aria-label={label}
             muted
             loop
+            onTimeUpdate={repeat}
             playsInline
             preload="none"
          />
          <div className="clip-controls">
-            {hasSound && (
-               <button type="button" className="button" onClick={toggleSound}>
-                  {isLoud ? "Mute" : "Watch with sound"}
+            {hasTrailer && (
+               <button type="button" className="button" onClick={() => setIsWatching(true)}>
+                  Watch the trailer
                </button>
             )}
             {!isStill && (
@@ -77,6 +72,9 @@ const Clip = ({ src, poster, label, hasSound = false, startsAt = 0 }: ClipProps)
                </button>
             )}
          </div>
+         {isWatching && (
+            <Trailer src={src} poster={poster} label={label} onClose={() => setIsWatching(false)} />
+         )}
       </>
    );
 };

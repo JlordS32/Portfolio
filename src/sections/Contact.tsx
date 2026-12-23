@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import OutLink from "../components/OutLink";
 import SnakeGame from "../components/SnakeGame";
 import { AVAILABILITY } from "../data/availability";
-import { EMAIL, LINKEDIN, PHONE, PROFILES, RESUME } from "../data/links";
+import { EMAIL, EMAIL_LINK, LINKEDIN, PHONE, PROFILES, RESUME } from "../data/links";
 
 const Contact = () => {
    const [copyLabel, setCopyLabel] = useState("Copy email");
@@ -24,18 +24,21 @@ const Contact = () => {
          <div className="contact-grid">
             <div className="panel contact-panel" data-reveal>
                <h2>Let's build something</h2>
-               <div>
+               <div className="contact-way">
                   <p>
                      Tell me what you want built and when you need it. I work in Sydney or
                      remotely. {AVAILABILITY}
                   </p>
                   <p className="email">
-                     <a ref={emailRef} href={`mailto:${EMAIL}`}>
+                     <a ref={emailRef} href={EMAIL_LINK}>
                         {EMAIL}
                      </a>
                   </p>
                   <div className="links">
-                     <button type="button" className="button" onClick={copyEmail}>
+                     <a className="button" href={EMAIL_LINK}>
+                        Email me
+                     </a>
+                     <button type="button" className="link" onClick={copyEmail}>
                         <span aria-live="polite">
                            {copyLabel}
                         </span>
@@ -48,9 +51,13 @@ const Contact = () => {
                   </div>
                </div>
             </div>
-            <div className="panel snake-panel" data-reveal>
-               <SnakeGame />
+         </div>
+         <div className="snake-row" data-reveal>
+            <div>
+               <h3>Before you go</h3>
+               <p>The game this story started with. Beat your own best score.</p>
             </div>
+            <SnakeGame />
          </div>
          <footer className="footer">
             <div className="footer-row">

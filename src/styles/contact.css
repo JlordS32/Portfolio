@@ -2,16 +2,10 @@
    padding: var(--space) var(--side) 0;
 }
 
-.contact-grid {
+.contact-panel {
    display: grid;
    grid-template-columns: 7fr 5fr;
-   gap: var(--gap);
-}
-
-.contact-panel {
-   display: flex;
-   flex-direction: column;
-   justify-content: space-between;
+   align-items: end;
    gap: 4rem;
    padding: clamp(1.25rem, 2.4vw, 2.5rem);
    background: var(--paper);
@@ -20,6 +14,7 @@
 }
 
 .contact-panel h2 {
+   align-self: start;
    max-width: 7em;
    font-size: clamp(3rem, 1.4rem + 6vw, 7.5rem);
    line-height: 0.92;
@@ -27,7 +22,7 @@
 }
 
 .contact-panel p {
-   max-width: 28rem;
+   max-width: 30rem;
 }
 
 .contact-panel .email {
@@ -52,12 +47,34 @@
    background: #c42410;
 }
 
+.snake-row {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   justify-content: center;
+   gap: 2rem clamp(2rem, 7vw, 7rem);
+   margin-top: clamp(3.5rem, 6vw, 6rem);
+}
+
+.snake-row h3 {
+   font-size: clamp(1.75rem, 1.3rem + 1.8vw, 3rem);
+}
+
+.snake-row .snake h3 {
+   font-size: var(--title);
+}
+
+.snake-row > div:first-child p {
+   max-width: 20rem;
+   margin-top: 0.75rem;
+   color: var(--soft);
+}
+
 .snake {
    display: flex;
    flex-direction: column;
-   height: 100%;
-   gap: 1rem;
-   padding: clamp(1.25rem, 1.8vw, 2rem);
+   gap: 0.75rem;
+   width: min(100%, 26rem);
 }
 
 .snake-bar {
@@ -151,6 +168,20 @@
       gap: 2rem;
    }
 
+   .contact-panel .links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.25rem 1rem;
+   }
+
+   .contact-panel .links > * {
+      justify-content: start;
+   }
+
+   .contact-panel .links .button {
+      justify-content: center;
+   }
+
    .footer .links {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -159,7 +190,12 @@
 }
 
 @media (max-width: 900px) {
-   .contact-grid {
+   .snake-row {
+      display: grid;
+      justify-content: stretch;
+   }
+
+   .contact-panel {
       grid-template-columns: 1fr;
    }
 }

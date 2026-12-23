@@ -54,14 +54,15 @@ const Chapter = (props: ChapterProps) => {
                style={{ transform: `scaleX(${progress})` }}
             />
          )}
-         {isPinned && !isActive && (
+         {isPinned && (
             <button
                type="button"
                className="chapter-button"
+               aria-expanded={isActive}
                aria-label={title}
                onClick={onSelect}
             >
-               {label}
+               <span>{label}</span>
             </button>
          )}
       </article>

@@ -50,7 +50,8 @@ export const STORY: StoryChapter[] = [
 ];
 
 export const RESPONSIBILITIES = [
-   "I built and shipped M365 Reports, a desktop app that writes licence reports for clients.",
+   "I built and shipped M365 Reports, which replaced a manual reporting job.",
+   "I averaged 12 support tickets a day, and up to 50 on the busiest.",
    "I led on-site rollouts of new systems, and fixed what broke along the way.",
 ];
 

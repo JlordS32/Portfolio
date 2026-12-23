@@ -1,9 +1,15 @@
-export const STATEMENT =
-   "I like taking an idea from a rough sketch to something people can open, use and play. Most of my work sits where AI meets everyday software, and I care about how it feels as much as how it runs.";
+import clipfarm from "../assets/cases/clipfarm-review-small.webp";
+import fatiguesense from "../assets/scenes/fatiguesense.webp";
+import hotelWifi from "../assets/scenes/hotel-wifi.webp";
+import m365 from "../assets/scenes/m365.webp";
+import letGo from "../assets/video/let-go.webp";
 
 export const SKILLS = [
    {
       title: "AI systems",
+      image: clipfarm,
+      isWhole: false,
+      shows: "ClipFarm, reviewing a finished clip",
       text: "Agents, computer vision and audio models built into a working product.",
       projects: [
          { label: "ClipFarm", href: "#clipfarm" },
@@ -13,20 +19,29 @@ export const SKILLS = [
    },
    {
       title: "Data analytics",
+      image: m365,
+      isWhole: true,
+      shows: "M365 Reports, licences by product",
       text: "Dashboards and automatic reports from data you already have.",
       projects: [{ label: "M365 Reports", href: "#m365" }],
    },
    {
       title: "Software",
+      image: hotelWifi,
+      isWhole: true,
+      shows: "Hotel Wi-Fi, from guest to online",
       text: "Internal tools and full-stack apps with a database, an API and tests.",
       projects: [
-         { label: "M365 Reports", href: "#m365" },
+         { label: "Hotel Wi-Fi", href: "#hotel-wifi" },
          { label: "Invoice App", href: "#invoice-app" },
          { label: "ClipFarm", href: "#clipfarm" },
       ],
    },
    {
       title: "Websites",
+      image: fatiguesense,
+      isWhole: true,
+      shows: "FatigueSense, landing page",
       text: "Landing pages and small sites, designed and built from scratch.",
       projects: [
          { label: "This site's code", href: "https://github.com/JlordS32/Portfolio" },
@@ -35,6 +50,9 @@ export const SKILLS = [
    },
    {
       title: "Games",
+      image: letGo,
+      isWhole: false,
+      shows: "Let Go, three moments from one run",
       text: "Playable prototypes and small games for browser and phone.",
       projects: [
          { label: "Let Go", href: "#let-go" },

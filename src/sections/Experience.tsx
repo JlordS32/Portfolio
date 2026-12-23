@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import portrait from "../assets/img/jaylou.webp";
 import { TOOLS } from "../data/skills";
 import { EDUCATION, RESPONSIBILITIES } from "../data/story";
@@ -16,7 +17,7 @@ const Experience = () => (
       <div className="job" data-reveal>
          <h2>Experience</h2>
          <p className="lead">
-            <strong>IT Support Technician</strong>
+            <strong>IT Support Level 2 and Software Development</strong>
             <span>January 2023 to September 2026, alongside my studies</span>
          </p>
          <p>
@@ -29,10 +30,16 @@ const Experience = () => (
                Pacific Data Solutions
             </a>
          </p>
-         <p className="job-figure">
-            <strong>30+</strong> client environments supported, from hardware and servers to
-            networks.
-         </p>
+         <div className="job-figures">
+            <p>
+               <strong>2 hotels</strong> run the guest{" "}
+               <Link to="/work/hotel-wifi">Wi-Fi app</Link> I led the build of.
+            </p>
+            <p>
+               <strong>30+</strong> client environments supported, from hardware and servers to
+               networks.
+            </p>
+         </div>
          <ul>
             {RESPONSIBILITIES.map((item) => (
                <li key={item}>{item}</li>

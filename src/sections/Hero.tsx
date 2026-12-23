@@ -3,7 +3,7 @@ import OutLink from "../components/OutLink";
 import Sequence, { type SequenceHandle } from "../components/Sequence";
 import { FRAMES } from "../data/frames";
 import { AVAILABILITY, STUDY_LINE } from "../data/availability";
-import { LINKEDIN, RESUME } from "../data/links";
+import { EMAIL_LINK, RESUME } from "../data/links";
 import { useIsNarrow, useIsStill } from "../hooks/useMotion";
 import { useScrollProgress } from "../hooks/useScrollProgress";
 
@@ -50,7 +50,7 @@ const Hero = () => {
    }, [aim, isStill]);
 
    return (
-      <section ref={sectionRef} className="hero">
+      <section ref={sectionRef} id="top" className="hero">
          <div className="hero-stage">
             <p className="hero-name" aria-hidden="true">
                {[..."Jaylou"].map((letter, index) => (
@@ -67,9 +67,9 @@ const Hero = () => {
             />
             <div className="hero-copy">
                <h1>
-                  I build AI systems,
+                  Software and AI that
                   <br />
-                  software and games.
+                  take work off your hands.
                </h1>
                <div className="hero-side">
                   <p>
@@ -81,8 +81,10 @@ const Hero = () => {
                      <a className="button" href="#projects">
                         See my work
                      </a>
+                     <a className="link" href={EMAIL_LINK}>
+                        Email me
+                     </a>
                      <OutLink label="Resume" href={RESUME} />
-                     <OutLink {...LINKEDIN} />
                   </p>
                </div>
             </div>

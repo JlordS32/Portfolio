@@ -6,7 +6,7 @@
 }
 
 .portrait {
-   grid-column: 1 / 5;
+   grid-column: 1 / 4;
    grid-row: 1 / 4;
    position: sticky;
    top: 5rem;
@@ -22,11 +22,11 @@
    height: 100%;
    object-fit: cover;
    object-position: 40% 0;
-   filter: brightness(0.74) contrast(1.06);
+   filter: brightness(0.86) contrast(1.22);
 }
 
 .job {
-   grid-column: 6 / -1;
+   grid-column: 5 / -1;
 }
 
 .job .lead {
@@ -49,17 +49,21 @@
    font-size: var(--text);
 }
 
-.job-figure {
+.job-figures {
    display: grid;
-   grid-template-columns: auto minmax(0, 18rem);
-   gap: 1.25rem;
-   align-items: center;
-   justify-content: start;
-   margin-top: 1.75rem;
+   grid-template-columns: 1fr 1fr;
+   gap: 1.5rem var(--gap);
+   margin-top: 2rem;
 }
 
-.job-figure strong {
-   font-size: var(--large);
+.job-figures p {
+   max-width: 18rem;
+}
+
+.job-figures strong {
+   display: block;
+   margin-bottom: 0.5rem;
+   font-size: clamp(2.25rem, 1.4rem + 2.6vw, 4rem);
    line-height: 1;
    letter-spacing: -0.05em;
 }
@@ -71,9 +75,15 @@
    color: var(--soft);
 }
 
+.job-figures a {
+   padding-block: 0.625rem;
+   text-decoration: underline;
+   text-decoration-thickness: 1px;
+   text-underline-offset: 0.2em;
+}
+
 .job .link {
-   display: inline;
-   min-height: 0;
+   min-height: 2.75rem;
    text-decoration: underline;
    text-decoration-thickness: 1px;
    text-underline-offset: 0.2em;
@@ -81,7 +91,7 @@
 
 .education,
 .tools {
-   grid-column: 6 / -1;
+   grid-column: 5 / -1;
    margin-top: 3.5rem;
 }
 
@@ -140,6 +150,10 @@
 }
 
 @media (max-width: 560px) {
+   .job-figures {
+      grid-template-columns: 1fr;
+   }
+
    .experience {
       position: relative;
    }

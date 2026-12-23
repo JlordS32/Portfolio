@@ -25,6 +25,7 @@
 }
 
 .project-media {
+   position: relative;
    aspect-ratio: 16 / 11;
    min-height: 0;
    overflow: clip;
@@ -43,18 +44,29 @@
 }
 
 .project-copy {
-   display: grid;
+   display: flex;
+   flex: 1;
+   flex-direction: column;
    gap: 0.75rem;
-   align-content: start;
    padding: clamp(1.25rem, 1.8vw, 2rem);
 }
 
 .project-name {
-   display: flex;
-   flex-wrap: wrap;
-   align-items: baseline;
-   justify-content: space-between;
-   gap: 0.375rem 1rem;
+   display: grid;
+   gap: 0.25rem;
+}
+
+.award {
+   position: absolute;
+   top: 0.875rem;
+   left: 0.875rem;
+   padding: 0.375rem 0.875rem;
+   background: var(--red);
+   border-radius: 99px;
+   color: var(--ink);
+   font-size: 0.9375rem;
+   font-weight: 560;
+   line-height: 1.3;
 }
 
 .credit {
@@ -88,8 +100,16 @@
    letter-spacing: -0.04em;
 }
 
+.project-copy .quiet {
+   margin-top: auto;
+}
+
+.project-copy:not(:has(.quiet)) .links {
+   margin-top: auto;
+}
+
 .project .links {
-   padding-top: 0.25rem;
+   padding-top: 0.5rem;
 }
 
 .project-clipfarm,
@@ -158,11 +178,6 @@
    color: var(--soft);
 }
 
-.project-m365,
-.project-filterpass {
-   grid-column: span 6;
-}
-
 @media (min-width: 1100px) {
    .project-clipfarm {
       display: grid;
@@ -196,25 +211,28 @@
    }
 
    .project-let-go {
-      flex-direction: row-reverse;
+      display: grid;
+      grid-template-columns: 31% 1fr;
    }
 
    .project-let-go .project-media {
-      flex: 0 0 70%;
+      order: 1;
+      aspect-ratio: auto;
    }
 
-   .project-let-go .project-copy {
-      flex: 1;
+   .project-let-go .project-media video {
+      min-height: 100%;
+      aspect-ratio: 2.05;
    }
 
    .project-clipfarm .project-copy,
    .project-let-go .project-copy {
-      align-content: end;
+      justify-content: center;
    }
 
-   .project-clipfarm .project-name,
-   .project-let-go .project-name {
-      flex-direction: column;
+   .project-clipfarm .quiet,
+   .project-let-go .quiet {
+      margin-top: 0;
    }
 
    .project-clipfarm h3,
@@ -259,7 +277,8 @@
       grid-column: span 6;
    }
 
-   .project-invoice-app {
+   .project-filterpass,
+   .project-magiplant {
       grid-column: 1 / -1;
    }
 
@@ -279,9 +298,13 @@
       padding-top: 1rem;
    }
 
-   .project .quiet,
-   .steps {
+   .steps,
+   .project:has(.button[href]) .quiet {
       display: none;
+   }
+
+   .project-copy:has(.button[href]) .links {
+      margin-top: 0.5rem;
    }
 
    .project .links {
@@ -302,4 +325,30 @@
    .project-let-go .project-media video {
       aspect-ratio: 1.45;
    }
+}
+
+.trailer {
+   width: min(100vw - 2rem, 75rem, (100svh - 8rem) * 16 / 9);
+   max-width: none;
+   margin: auto;
+   background: none;
+   color: var(--paper);
+   overflow: visible;
+}
+
+.trailer::backdrop {
+   background: rgb(4 6 7 / 0.92);
+}
+
+.trailer > div {
+   display: grid;
+   justify-items: end;
+   gap: 0.875rem;
+}
+
+.trailer video {
+   width: 100%;
+   aspect-ratio: 16 / 9;
+   background: #000;
+   border-radius: var(--round);
 }

@@ -1,6 +1,6 @@
 .hero {
    --p: 0;
-   height: 185svh;
+   height: 150svh;
 }
 
 .hero-stage {
@@ -56,7 +56,9 @@
    left: 53.5%;
    top: calc(3.25rem + var(--name) * 0.6 - var(--object) * 0.09);
    width: var(--object);
-   mask-image: linear-gradient(to right, transparent, #000 6% 94%, transparent);
+   mask-image: linear-gradient(to right, transparent, #000 6% 94%, transparent),
+      linear-gradient(transparent, #000 9%);
+   mask-composite: intersect;
    height: auto;
    translate: -50% 0;
    transform: scale(calc(1 + var(--p) * 0.35));
@@ -115,25 +117,6 @@
    font-weight: 520;
 }
 
-.statement {
-   padding: var(--space) var(--side) 0;
-}
-
-.statement-text {
-   --p: 0;
-   max-width: 25em;
-   margin-inline: auto;
-   font-size: clamp(1.625rem, 1.1rem + 2vw, 3rem);
-   font-weight: 520;
-   line-height: 1.16;
-   letter-spacing: -0.028em;
-   text-indent: 3em;
-}
-
-.statement-text span {
-   opacity: clamp(0.36, calc((var(--p) - 0.15 - var(--at) * 0.35) * 12), 1);
-}
-
 @media (max-width: 1240px) {
    .hero-object {
       left: 47%;
@@ -184,21 +167,11 @@
       column-gap: 1.125rem;
    }
 
-   .statement {
-      padding-top: 3.5rem;
-   }
-
-   .statement-text {
-      text-indent: 1.5em;
-   }
-}
+      }
 
 @media (prefers-reduced-motion: reduce) {
    .hero {
       height: 100svh;
    }
 
-   .statement-text span {
-      opacity: 1;
    }
-}

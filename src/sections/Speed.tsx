@@ -7,19 +7,16 @@ const Speed = () => (
    <section id="speed" className="speed">
       <div className="section-head" data-reveal>
          <h2>Fast, lean and tested</h2>
-         <p>
-            I decide what to build and how it fits together. AI writes code
-            alongside me, and automated tests check it.
-         </p>
+         <p>I decide what to build and how it fits together. AI helps me write it, and tests check it.</p>
       </div>
       <div className="speed-grid">
          <article className="panel speed-days" data-reveal>
             <div>
                <p className="figure">10 days</p>
-               <h3>ClipFarm, from first commit to working app</h3>
+               <h3>From an empty folder to a working ClipFarm</h3>
                <p>
-                  Backend and web app together. All the AI help came from one
-                  ordinary Claude Pro plan.
+                  For you, that means trying a real version early, and changing it while changes
+                  are still cheap.
                </p>
             </div>
             <figure>
@@ -34,31 +31,24 @@ const Speed = () => (
                               "--at": index,
                            } as CSSProperties
                         }
-                     >
-                        {count}
-                     </span>
+                     />
                   ))}
                </div>
-               <figcaption>
-                  {CLIPFARM_TOTAL} commits, {BUSIEST} on the busiest day
-               </figcaption>
+               <figcaption>{CLIPFARM_TOTAL} changes, day by day</figcaption>
             </figure>
          </article>
-         <article className="panel speed-tests" data-reveal>
+         <article className="panel" data-reveal>
             <p className="figure">700+ tests</p>
             <div>
-               <h3>Written for ClipFarm along the way</h3>
-               <p>They cover the backend and the web app. Speed only counts if it keeps working.</p>
+               <h3>So a new feature doesn't break an old one</h3>
+               <p>They run against ClipFarm's backend and web app, and flag a problem before a user does.</p>
             </div>
          </article>
-         <article className="panel speed-hours" data-reveal>
+         <article className="panel" data-reveal>
             <p className="figure">3 hours</p>
             <div>
-               <h3>To build Let Go's core game</h3>
-               <p>
-                  It took about 100M AI tokens, and 97% of what the AI read came
-                  from cache, at a fraction of the price.
-               </p>
+               <h3>From an idea to a game you can play</h3>
+               <p>Let Go was playable the same day. You find out early if an idea is worth more.</p>
             </div>
          </article>
       </div>

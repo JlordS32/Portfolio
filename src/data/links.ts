@@ -1,4 +1,6 @@
 export const EMAIL = "jlordsty128@gmail.com";
+const EMAIL_PROMPTS = "Hi Jaylou,\n\nWhat I need built:\n\nWho will use it:\n\nWhen I need it:\n";
+export const EMAIL_LINK = `mailto:${EMAIL}?subject=${encodeURIComponent("A project for you")}&body=${encodeURIComponent(EMAIL_PROMPTS)}`;
 export const PHONE = "+61 449 977 526";
 export const RESUME = "/jaylou-rasonabe-resume.pdf";
 
@@ -18,5 +20,4 @@ export const SECTIONS = [
    { label: "Work", href: "#projects" },
    { label: "Experience", href: "#work" },
    { label: "Story", href: "#about" },
-   { label: "Contact", href: "#contact" },
 ];

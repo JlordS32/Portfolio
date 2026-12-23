@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { RESUME, SECTIONS } from "../data/links";
 
 const Header = () => {
@@ -6,6 +7,10 @@ const Header = () => {
    const [isAway, setIsAway] = useState(false);
    const [isAtTop, setIsAtTop] = useState(true);
    const close = () => setIsOpen(false);
+   const visit = (href: string) => {
+      close();
+      document.querySelector(href)?.scrollIntoView();
+   };
 
    useEffect(() => {
       let last = window.scrollY;
@@ -34,13 +39,16 @@ const Header = () => {
    const links = (
       <>
          {SECTIONS.map(({ label, href }) => (
-            <a key={href} href={`/${href}`} onClick={close}>
+            <Link key={href} to={`/${href}`} onClick={() => visit(href)}>
                {label}
-            </a>
+            </Link>
          ))}
          <a href={RESUME} target="_blank" rel="noopener noreferrer" onClick={close}>
             Resume
          </a>
+         <Link className="header-contact" to="/#contact" onClick={() => visit("#contact")}>
+            Contact
+         </Link>
       </>
    );
 
@@ -51,10 +59,13 @@ const Header = () => {
 
    return (
       <>
+         <a className="skip" href="#content">
+            Skip to content
+         </a>
          <header className={`header ${state}`}>
-            <a href="/" className="wordmark">
+            <Link to="/" className="wordmark" onClick={() => visit("#top")}>
                Jaylou Rasonabe
-            </a>
+            </Link>
             <nav className="header-links" aria-label="Main">
                {links}
             </nav>

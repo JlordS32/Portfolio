@@ -79,3 +79,34 @@
       display: inline-flex;
    }
 }
+
+.header-links .header-contact {
+   align-self: center;
+   min-height: 2.375rem;
+   padding-inline: 1.125rem;
+   background: var(--paper);
+   border-radius: 99px;
+   color: var(--ink);
+}
+
+.header-links .header-contact:hover {
+   background: var(--red);
+   color: var(--ink);
+}
+
+.skip {
+   position: fixed;
+   z-index: 30;
+   top: 0.75rem;
+   left: 0.75rem;
+   padding: 0.625rem 1.25rem;
+   background: var(--paper);
+   border-radius: 99px;
+   color: var(--ink);
+   font-weight: 560;
+   translate: 0 -5rem;
+}
+
+.skip:focus {
+   translate: 0 0;
+}

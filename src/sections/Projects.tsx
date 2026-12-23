@@ -1,11 +1,13 @@
+import { Link } from "react-router-dom";
 import Clip from "../components/Clip";
 import OutLink from "../components/OutLink";
+import Swipe from "../components/Swipe";
 import { PROJECTS, type Project } from "../data/projects";
 
-const FEATURED_COUNT = 4;
+const FEATURED_COUNT = 5;
 
 const Panel = ({ project }: { project: Project }) => {
-   const { id, title, image, alt, lead, detail, tools, role, links, steps, video, note, credit, proof } =
+   const { id, title, image, alt, lead, detail, tools, role, links, steps, video, credit, proof, hasCase, award } =
       project;
 
    return (
@@ -16,6 +18,7 @@ const Panel = ({ project }: { project: Project }) => {
             ) : (
                <img src={image} alt={alt} width="1600" height="1100" loading="lazy" />
             )}
+            {award && <p className="award">{award}</p>}
          </div>
          <div className="project-copy">
             <div className="project-name">
@@ -28,11 +31,15 @@ const Panel = ({ project }: { project: Project }) => {
                   <strong>{proof.figure}</strong> {proof.text}
                </p>
             )}
-            <p className="project-detail">{detail}</p>
-            <p className="quiet">{tools}</p>
-            {note && <p className="quiet">{note}</p>}
-            {links.length > 0 && (
+            {detail && <p className="project-detail">{detail}</p>}
+            {tools && <p className="quiet">{tools}</p>}
+            {(hasCase || links.length > 0) && (
                <p className="links">
+                  {hasCase && (
+                     <Link className="button" to={`/work/${id}`} aria-label={`Read the ${title} case`}>
+                        Read the case
+                     </Link>
+                  )}
                   {links.map((link) => (
                      <OutLink key={link.href} {...link} />
                   ))}
@@ -61,17 +68,17 @@ const Projects = () => (
    <section id="projects" className="projects">
       <div className="section-head" data-reveal>
          <h2>Selected work</h2>
-         <p>AI systems, business software and games. Some I built alone, some in teams.</p>
+         <p>Business software, AI and games. Some I built alone, some in teams.</p>
       </div>
       <div className="project-grid">
          {FEATURED.map((project) => (
             <Panel key={project.id} project={project} />
          ))}
-         <div className="swipe project-more">
+         <Swipe className="project-more" label="More projects">
             {MORE.map((project) => (
                <Panel key={project.id} project={project} />
             ))}
-         </div>
+         </Swipe>
       </div>
    </section>
 );
