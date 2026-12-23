@@ -394,3 +394,9 @@
    background: #000;
    border-radius: var(--round);
 }
+
+@media (max-width: 559px) {
+   .project-hotel-wifi .project-media img {
+      object-position: left top;
+   }
+}

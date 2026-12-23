@@ -3,6 +3,10 @@ import clipfarmLayoutSmall from "../assets/cases/clipfarm-layout-small.webp";
 import clipfarmReview from "../assets/cases/clipfarm-review.webp";
 import clipfarmReviewSmall from "../assets/cases/clipfarm-review-small.webp";
 import filterpassLive from "../assets/cases/filterpass-live.webp";
+import hotelDashboardSmall from "../assets/cases/hotel-dashboard-small.webp";
+import hotelDashboard from "../assets/cases/hotel-dashboard.webp";
+import hotelGuestsSmall from "../assets/cases/hotel-guests-small.webp";
+import hotelGuests from "../assets/cases/hotel-guests.webp";
 import hotelWifi from "../assets/cases/hotel-wifi.webp";
 import hotelWifiSmall from "../assets/scenes/hotel-wifi.webp";
 import m365ChartSmall from "../assets/cases/m365-chart-small.webp";
@@ -98,10 +102,26 @@ export const CASES: Case[] = [
       ],
       shots: [
          {
+            src: hotelDashboard,
+            small: hotelDashboardSmall,
+            alt: "The app's dashboard, with 70 guests, an occupancy chart and the next checkouts",
+            caption: "The app's dashboard. Guest names and emails are blacked out.",
+            width: 1430,
+            height: 896,
+         },
+         {
+            src: hotelGuests,
+            small: hotelGuestsSmall,
+            alt: "The guest list, with search, date filters, room numbers, stay dates and status",
+            caption: "Every guest account in one list, with search, filters, export and walk-ins. Guest names and emails are blacked out.",
+            width: 1260,
+            height: 790,
+         },
+         {
             src: hotelWifi,
             small: hotelWifiSmall,
             alt: "Diagram: a browser extension passes on the guest details, the Wi-Fi app creates the account, Active Directory and RADIUS check the login, and the guest is online",
-            caption: "How the pieces fit. The app is private to the hotels, so this is a drawing, not a screenshot.",
+            caption: "How the pieces fit behind the screens.",
             width: 2000,
             height: 900,
          },
