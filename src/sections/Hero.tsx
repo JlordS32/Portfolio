@@ -36,7 +36,7 @@ const Hero = () => {
       [aim, isStill],
    );
 
-   useScrollProgress(sectionRef, "pinned", follow);
+   useScrollProgress(sectionRef, isNarrow ? "leaving" : "pinned", follow);
 
    useEffect(() => {
       if (isStill) return;

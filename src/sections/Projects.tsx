@@ -2,6 +2,8 @@ import Clip from "../components/Clip";
 import OutLink from "../components/OutLink";
 import { PROJECTS, type Project } from "../data/projects";
 
+const FEATURED_COUNT = 4;
+
 const Panel = ({ project }: { project: Project }) => {
    const { id, title, image, alt, lead, detail, tools, role, links, steps, video, note, credit, proof } =
       project;
@@ -52,6 +54,9 @@ const Panel = ({ project }: { project: Project }) => {
    );
 };
 
+const FEATURED = PROJECTS.slice(0, FEATURED_COUNT);
+const MORE = PROJECTS.slice(FEATURED_COUNT);
+
 const Projects = () => (
    <section id="projects" className="projects">
       <div className="section-head" data-reveal>
@@ -59,9 +64,14 @@ const Projects = () => (
          <p>AI systems, business software and games. Some I built alone, some in teams.</p>
       </div>
       <div className="project-grid">
-         {PROJECTS.map((project) => (
+         {FEATURED.map((project) => (
             <Panel key={project.id} project={project} />
          ))}
+         <div className="swipe project-more">
+            {MORE.map((project) => (
+               <Panel key={project.id} project={project} />
+            ))}
+         </div>
       </div>
    </section>
 );

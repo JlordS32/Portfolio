@@ -137,3 +137,35 @@
       margin-top: 3rem;
    }
 }
+
+@media (max-width: 560px) {
+   .experience {
+      position: relative;
+   }
+
+   .portrait {
+      position: absolute;
+      top: var(--space);
+      right: 0;
+      width: 7rem;
+   }
+
+   .job {
+      margin-top: 0;
+   }
+
+   .job h2 {
+      padding-right: 8rem;
+   }
+
+   .job .lead {
+      min-height: 5.5rem;
+      margin-top: 0.75rem;
+      padding-right: 8rem;
+   }
+
+   .education,
+   .tools {
+      margin-top: 2.5rem;
+   }
+}

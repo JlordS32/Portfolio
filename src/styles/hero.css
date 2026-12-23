@@ -145,7 +145,15 @@
    }
 
    .hero {
-      height: 130svh;
+      height: auto;
+   }
+
+   .hero-stage {
+      position: relative;
+   }
+
+   .hero-name {
+      transform: none;
    }
 
    .hero-object {
@@ -161,6 +169,7 @@
    }
 
    .hero-copy {
+      opacity: 1;
       flex-direction: column;
       align-items: flex-start;
       gap: 1rem;
@@ -169,6 +178,14 @@
    .hero-side {
       gap: 1rem;
       max-width: 24rem;
+   }
+
+   .hero .links {
+      column-gap: 1.125rem;
+   }
+
+   .statement {
+      padding-top: 3.5rem;
    }
 
    .statement-text {

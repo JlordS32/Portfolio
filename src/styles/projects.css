@@ -9,6 +9,10 @@
    margin-top: clamp(2.5rem, 5vw, 5rem);
 }
 
+.project-more {
+   display: contents;
+}
+
 .project {
    display: flex;
    flex-direction: column;
@@ -265,20 +269,37 @@
 }
 
 @media (max-width: 700px) {
-   .project-grid .project {
+   .project-grid .project,
+   .project-more {
       grid-column: 1 / -1;
    }
 
-   :is(.project-fatiguesense, .project-magiplant, .project-invoice-app) .project-media {
-      aspect-ratio: 16 / 9;
+   .project-copy {
+      gap: 0.625rem;
+      padding-top: 1rem;
    }
 
-   :is(.project-fatiguesense, .project-magiplant, .project-invoice-app) .quiet {
+   .project .quiet,
+   .steps {
       display: none;
    }
 
-   .steps {
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
+   .project .links {
+      padding-top: 0;
+   }
+
+   .credit {
+      font-size: 0.75rem;
+   }
+
+   .project-let-go .clip-controls {
+      position: absolute;
+      right: 0.75rem;
+      bottom: 0.75rem;
+      padding: 0;
+   }
+
+   .project-let-go .project-media video {
+      aspect-ratio: 1.45;
    }
 }
