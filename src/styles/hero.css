@@ -177,3 +177,15 @@
    }
 
    }
+
+@media (max-width: 345px) {
+   .hero-stage {
+      min-height: 44rem;
+   }
+
+   .hero-object {
+      top: 5.5rem;
+      width: 18.5rem;
+      max-width: none;
+   }
+}

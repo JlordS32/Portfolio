@@ -1,3 +1,4 @@
+import Award from "./components/Award";
 import Header from "./components/Header";
 import { useReveal } from "./hooks/useReveal";
 import Contact from "./sections/Contact";
@@ -19,6 +20,7 @@ const Home = () => {
             <Hero />
             <Services />
             <Projects />
+            <Award />
             <Process />
             <Speed />
             <Experience />

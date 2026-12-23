@@ -21,3 +21,8 @@ export const SECTIONS = [
    { label: "Experience", href: "#work" },
    { label: "Story", href: "#about" },
 ];
+
+export const CODING_FEST = {
+   label: "Official award results",
+   href: "https://www.sydney.edu.au/engineering/news-and-events/events/coding-fest.html",
+};
