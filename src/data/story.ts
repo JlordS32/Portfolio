@@ -13,7 +13,7 @@ export type StoryChapter = {
 export const STORY: StoryChapter[] = [
    {
       label: "Phone",
-      title: "It started with a brick phone.",
+      title: "It started with a brick phone",
       text: "I grew up in a remote village where the internet was barely a thing. While everyone else seemed to have the latest smartphone, I was setting high scores in Snake and Space Invaders.",
       frames: FRAMES.heroSmall,
       size: 720,
@@ -22,7 +22,7 @@ export const STORY: StoryChapter[] = [
    },
    {
       label: "Laptop",
-      title: "Then came a pink laptop.",
+      title: "Then came a pink laptop",
       text: "The day my mom brought home a bright pink ASUS, opening it felt like unlocking a door to a bigger world. I didn't know how to code yet, but I was hooked.",
       frames: FRAMES.laptop,
       size: 760,
@@ -31,7 +31,7 @@ export const STORY: StoryChapter[] = [
    },
    {
       label: "Python",
-      title: "Python made it click.",
+      title: "Python made it click",
       text: "My first try, HTML and CSS in Year 8, was a struggle, and I walked away thinking tech wasn't for me. Then at TAFE I printed Hello World in Python and got the same rush as opening that laptop.",
       frames: FRAMES.prompt,
       size: 760,
@@ -40,7 +40,7 @@ export const STORY: StoryChapter[] = [
    },
    {
       label: "AI",
-      title: "Now I work with AI.",
+      title: "Now I work with AI",
       text: "I'm in Computing Science (Honours) at UTS, majoring in AI. With my teams, I build models that spot fatigue through a webcam and catch deepfake voices in live audio.",
       frames: FRAMES.core,
       size: 760,

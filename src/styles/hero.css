@@ -86,7 +86,7 @@
 }
 
 .hero-copy h1 {
-   font-size: clamp(1.75rem, 1.05rem + 2.6vw, 3.4rem);
+   font-size: var(--display);
    line-height: 1.05;
 }
 
@@ -179,6 +179,10 @@
    }
 
 @media (max-width: 345px) {
+   .hero-copy h1 {
+      font-size: 1.5rem;
+   }
+
    .hero-stage {
       min-height: 44rem;
    }
