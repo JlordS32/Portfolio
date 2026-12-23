@@ -14,7 +14,7 @@ type ChapterProps = {
 
 const Chapter = (props: ChapterProps) => {
    const { chapter, isPinned, isStill, isActive, progress, onSelect } = props;
-   const { title, text, frames, size, from, to } = chapter;
+   const { label, title, text, frames, size, from, to } = chapter;
    const panelRef = useRef<HTMLElement>(null);
    const sequence = useRef<SequenceHandle>({ target: from });
 
@@ -54,7 +54,9 @@ const Chapter = (props: ChapterProps) => {
                className="chapter-button"
                aria-label={title}
                onClick={onSelect}
-            />
+            >
+               {label}
+            </button>
          )}
       </article>
    );

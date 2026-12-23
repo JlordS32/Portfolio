@@ -40,13 +40,13 @@ const saveBest = (best: number) => {
 const paint = (canvas: HTMLCanvasElement, snake: Snake) => {
    const context = canvas.getContext("2d")!;
    context.clearRect(0, 0, canvas.width, canvas.height);
-   context.fillStyle = "#1a1f21";
+   context.fillStyle = "#aeb8b2";
    for (let x = 0; x < COLUMNS; x++)
       for (let y = 0; y < ROWS; y++)
          context.fillRect(x * CELL + CELL / 2 - 1, y * CELL + CELL / 2 - 1, 2, 2);
-   context.fillStyle = "#ff4b33";
+   context.fillStyle = "#d8301a";
    context.fillRect(snake.food[0] * CELL + 4, snake.food[1] * CELL + 4, CELL - 8, CELL - 8);
-   context.fillStyle = "#fff";
+   context.fillStyle = "#0b0f10";
    snake.body.forEach(([x, y]) =>
       context.fillRect(x * CELL + 1, y * CELL + 1, CELL - 2, CELL - 2),
    );

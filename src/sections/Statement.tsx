@@ -1,5 +1,5 @@
 import { useCallback, useRef, type CSSProperties } from "react";
-import { SKILLS, STATEMENT } from "../data/skills";
+import { STATEMENT } from "../data/skills";
 import { useScrollProgress } from "../hooks/useScrollProgress";
 
 const Statement = () => {
@@ -13,7 +13,7 @@ const Statement = () => {
    useScrollProgress(textRef, "passing", follow);
 
    return (
-      <section className="statement" aria-labelledby="what-i-do">
+      <section className="statement">
          <p ref={textRef} className="statement-text">
             {words.map((word, index) => (
                <span
@@ -24,24 +24,6 @@ const Statement = () => {
                </span>
             ))}
          </p>
-         <h2 id="what-i-do" className="small-title">
-            What I can build for you
-         </h2>
-         <ul className="skills" data-reveal>
-            {SKILLS.map(({ title, text, projects }) => (
-               <li key={title}>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                  <p className="skill-projects">
-                     {projects.map(({ label, href }) => (
-                        <a key={label} href={href}>
-                           {label}
-                        </a>
-                     ))}
-                  </p>
-               </li>
-            ))}
-         </ul>
       </section>
    );
 };

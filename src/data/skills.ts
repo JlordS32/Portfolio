@@ -41,6 +41,21 @@ export const SKILLS = [
    },
 ];
 
+export const PROCESS = [
+   {
+      title: "Send me the idea",
+      text: "A few lines on the problem, who it is for and when you need it.",
+   },
+   {
+      title: "Agree on the plan",
+      text: "I reply with what I would build, how long it should take and the price, before any work starts.",
+   },
+   {
+      title: "Try it early",
+      text: "You use a working version while it is still easy to change. Then I finish and test it.",
+   },
+];
+
 export const TOOLS = [
    { area: "Web", names: "React, TypeScript, Tailwind CSS, Node.js, Express, Supabase, SQL" },
    { area: "Mobile", names: "React Native, Expo, Kotlin" },

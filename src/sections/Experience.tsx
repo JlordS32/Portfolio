@@ -14,7 +14,7 @@ const Experience = () => (
          />
       </div>
       <div className="job" data-reveal>
-         <h2>The day job</h2>
+         <h2>Experience</h2>
          <p className="lead">
             IT Support Technician at{" "}
             <a

@@ -1,5 +1,5 @@
 export const EMAIL = "jlordsty128@gmail.com";
-export const PHONE = "+61449977526";
+export const PHONE = "+61 449 977 526";
 export const RESUME =
    "https://drive.google.com/file/d/1e0z5MmQ3_MINJDHgJFbO-LwZ6FWD0-4n/view?usp=sharing";
 

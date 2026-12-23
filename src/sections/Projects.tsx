@@ -1,13 +1,19 @@
+import Clip from "../components/Clip";
 import OutLink from "../components/OutLink";
 import { PROJECTS, type Project } from "../data/projects";
 
 const Panel = ({ project }: { project: Project }) => {
-   const { id, title, image, alt, lead, detail, tools, role, links, steps } = project;
+   const { id, title, image, alt, lead, detail, tools, role, links, steps, video, note } =
+      project;
 
    return (
       <article id={id} className={`panel project project-${id}`} data-reveal>
          <div className="project-media">
-            <img src={image} alt={alt} width="1600" height="1100" loading="lazy" />
+            {video ? (
+               <Clip poster={image} label={alt} {...video} />
+            ) : (
+               <img src={image} alt={alt} width="1600" height="1100" loading="lazy" />
+            )}
          </div>
          <div className="project-copy">
             <h3>{title}</h3>
@@ -15,6 +21,7 @@ const Panel = ({ project }: { project: Project }) => {
             <p className="lead">{lead}</p>
             <p className="project-detail">{detail}</p>
             <p className="quiet">{tools}</p>
+            {note && <p className="quiet">{note}</p>}
             {links.length > 0 && (
                <p className="links">
                   {links.map((link) => (

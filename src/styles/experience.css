@@ -37,6 +37,7 @@
 
 .job .link {
    display: inline;
+   min-height: 0;
    text-decoration: underline;
    text-decoration-thickness: 1px;
    text-underline-offset: 0.2em;

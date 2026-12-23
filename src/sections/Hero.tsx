@@ -74,7 +74,10 @@ const Hero = () => {
                <div className="hero-side">
                   <p>
                      I'm Jaylou Rasonabe, an AI and full-stack developer in Sydney,{" "}
-                     {STUDY_LINE}. I also make websites and do data analytics.
+                     {STUDY_LINE}.{" "}
+                     <span className="hero-extra">
+                        I also make websites and do data analytics.
+                     </span>
                   </p>
                   <p className="availability">{AVAILABILITY}</p>
                   <p className="links">

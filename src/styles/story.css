@@ -34,6 +34,10 @@
 .chapter-button {
    position: absolute;
    inset: 0;
+   padding: clamp(1.25rem, 1.8vw, 2rem);
+   display: grid;
+   place-items: end start;
+   font-weight: 560;
    cursor: pointer;
 }
 
@@ -77,7 +81,7 @@
    height: 74%;
    max-width: none;
    translate: -50% -50%;
-   opacity: 0.32;
+   opacity: 0.6;
    transition: height 0.9s var(--ease), left 0.9s var(--ease), opacity 0.9s;
 }
 
@@ -106,6 +110,14 @@
 .is-pinned .chapter-copy h3 {
    font-size: clamp(1.75rem, 1.2rem + 1.7vw, 3rem);
    line-height: 1.02;
+}
+
+.is-pinned .chapter:not(.is-active):hover {
+   flex-grow: 1.25;
+}
+
+.is-pinned .chapter:not(.is-active):hover canvas {
+   opacity: 1;
 }
 
 .is-pinned .chapter-button:hover {
