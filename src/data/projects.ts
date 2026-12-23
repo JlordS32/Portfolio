@@ -65,10 +65,10 @@ export const PROJECTS: Project[] = [
       id: "m365",
       title: "M365 Reports",
       image: m365,
-      role: "Built at my day job",
+      role: "Built at my IT job",
       lead: "Microsoft 365 licence reports without the manual work.",
       detail:
-         "A desktop app for Pacific Data Solutions, the IT company I work for. It pulls licence data from the Microsoft Graph API, charts it, and writes the PDF report a client receives.",
+         "A desktop app for Pacific Data Solutions, the IT company I worked for. It pulls licence data from the Microsoft Graph API, charts it, and writes the PDF report a client receives.",
       tools: "Python, Plotly Dash, Flask, Pandas, Microsoft Graph API",
       alt: "M365 Reports dashboard with a licence chart, using sample data",
       note: "Made for work, so the code stays private.",
