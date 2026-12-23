@@ -78,7 +78,7 @@
 .is-pinned .chapter {
    flex: 1 1 0;
    min-width: 0;
-   background: #182124;
+   background: #1f292c;
    transition: flex-grow 0.9s var(--ease), background-color 0.9s;
 }
 
@@ -120,7 +120,7 @@
 }
 
 .is-pinned .chapter-copy h3 {
-   font-size: clamp(1.75rem, 1.2rem + 1.7vw, 3rem);
+   font-size: var(--heading);
    line-height: 1.02;
 }
 

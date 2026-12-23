@@ -18,7 +18,7 @@
 }
 
 .speed-grid h3 {
-   font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+   font-size: var(--lead);
    letter-spacing: -0.015em;
 }
 
@@ -30,7 +30,7 @@
 
 .speed .figure {
    white-space: nowrap;
-   font-size: clamp(2.25rem, 1.2rem + 2.2vw, 3.25rem);
+   font-size: var(--heading);
    font-weight: 560;
    line-height: 0.95;
    letter-spacing: -0.035em;
@@ -43,7 +43,6 @@
 .speed-grid .speed-days {
    flex-direction: row;
    background: var(--paper);
-   border-color: var(--paper);
    color: var(--ink);
 }
 
@@ -121,12 +120,12 @@
    }
 
    .speed-grid .figure {
-      font-size: 2.5rem;
+      font-size: var(--large);
    }
 
    .speed-grid .speed-days .figure {
       padding-bottom: 1rem;
-      font-size: 3.5rem;
+      font-size: var(--large);
    }
 
    .bars {

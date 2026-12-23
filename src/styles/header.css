@@ -6,7 +6,7 @@
    align-items: center;
    justify-content: space-between;
    padding: 0.625rem var(--side);
-   font-size: 0.9375rem;
+   font-size: var(--fine);
    font-weight: 520;
    transition: transform 0.5s var(--ease), background-color 0.3s;
 }

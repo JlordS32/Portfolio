@@ -14,7 +14,7 @@
 
 .award-line h2 {
    margin-bottom: 1.25rem;
-   font-size: clamp(2rem, 1.1rem + 3vw, 4rem);
+   font-size: var(--display);
    line-height: 1;
    text-wrap: balance;
 }
@@ -45,7 +45,7 @@
 
 .quote blockquote p {
    max-width: none;
-   font-size: clamp(1.375rem, 1.1rem + 1.1vw, 2.125rem);
+   font-size: var(--title);
    font-weight: 520;
    line-height: 1.22;
    letter-spacing: -0.02em;

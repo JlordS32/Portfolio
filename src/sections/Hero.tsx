@@ -69,7 +69,7 @@ const Hero = () => {
                <h1>
                   Software and AI that
                   <br />
-                  take work off your hands.
+                  take work off your hands
                </h1>
                <div className="hero-side">
                   <p>
