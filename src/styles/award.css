@@ -1,33 +1,71 @@
 .award-line {
    display: grid;
-   grid-template-columns: 8fr 4fr;
-   gap: 1.5rem clamp(2rem, 5vw, 5rem);
-   align-items: end;
+   grid-template-columns: 1fr 1fr;
+   gap: 2.5rem clamp(2rem, 5vw, 5rem);
    padding: var(--space) var(--side) 0;
 }
 
+.award-line > div {
+   display: flex;
+   flex-direction: column;
+   align-items: flex-start;
+   gap: 0.25rem;
+}
+
 .award-line h2 {
-   max-width: 16em;
-   font-size: clamp(2rem, 1.1rem + 3vw, 4.25rem);
+   margin-bottom: 1.25rem;
+   font-size: clamp(2rem, 1.1rem + 3vw, 4rem);
    line-height: 1;
    text-wrap: balance;
 }
 
-.award-line div {
-   display: grid;
-   justify-items: start;
-   gap: 0.25rem;
+.award-line p {
+   max-width: 28rem;
 }
 
-.award-line p {
+.award-line > div p {
    color: var(--soft);
 }
 
-.award-line p a {
+.award-line > div p a {
    color: var(--paper);
    text-decoration: underline;
    text-decoration-thickness: 1px;
    text-underline-offset: 0.2em;
+}
+
+.quote {
+   display: flex;
+   flex-direction: column;
+   justify-content: space-between;
+   gap: 2rem;
+   padding: clamp(1.25rem, 2.4vw, 2.5rem);
+   background: var(--panel-lit);
+}
+
+.quote blockquote p {
+   max-width: none;
+   font-size: clamp(1.375rem, 1.1rem + 1.1vw, 2.125rem);
+   font-weight: 520;
+   line-height: 1.22;
+   letter-spacing: -0.02em;
+}
+
+.quote figcaption {
+   display: grid;
+   justify-items: start;
+}
+
+.quote figcaption span {
+   color: var(--soft);
+}
+
+.case .quote {
+   margin-top: var(--space);
+}
+
+.case .quote blockquote p {
+   max-width: 32em;
 }
 
 @media (max-width: 900px) {
