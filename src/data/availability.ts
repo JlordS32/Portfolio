@@ -8,4 +8,4 @@ export const STUDY_LINE = hasFinishedUni
 
 export const AVAILABILITY = hasFinishedUni
    ? "Open to full-time developer and AI roles, and freelance projects."
-   : "Open to part-time and freelance work.\nFull-time from the end of 2027.";
+   : "Part-time or freelance, up to 3 days a week.\nFull-time from the end of 2027.";

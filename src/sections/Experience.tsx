@@ -17,7 +17,7 @@ const Experience = () => (
          <h2>Experience</h2>
          <p className="lead">
             <strong>IT Support Technician</strong>
-            <span>January 2023 to now, alongside my degree</span>
+            <span>January 2023 to September 2026, alongside my studies</span>
          </p>
          <p>
             <a
