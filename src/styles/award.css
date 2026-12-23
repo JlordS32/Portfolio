@@ -1,0 +1,37 @@
+.award-line {
+   display: grid;
+   grid-template-columns: 8fr 4fr;
+   gap: 1.5rem clamp(2rem, 5vw, 5rem);
+   align-items: end;
+   padding: var(--space) var(--side) 0;
+}
+
+.award-line h2 {
+   max-width: 16em;
+   font-size: clamp(2rem, 1.1rem + 3vw, 4.25rem);
+   line-height: 1;
+   text-wrap: balance;
+}
+
+.award-line div {
+   display: grid;
+   justify-items: start;
+   gap: 0.25rem;
+}
+
+.award-line p {
+   color: var(--soft);
+}
+
+.award-line p a {
+   color: var(--paper);
+   text-decoration: underline;
+   text-decoration-thickness: 1px;
+   text-underline-offset: 0.2em;
+}
+
+@media (max-width: 900px) {
+   .award-line {
+      grid-template-columns: 1fr;
+   }
+}

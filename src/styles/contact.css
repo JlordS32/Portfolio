@@ -60,7 +60,6 @@
 .snake-row > div:first-child {
    display: flex;
    flex-direction: column;
-   justify-content: space-between;
 }
 
 .snake-row h3 {

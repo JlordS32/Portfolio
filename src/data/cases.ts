@@ -11,6 +11,7 @@ import hotelWifi from "../assets/cases/hotel-wifi.webp";
 import hotelWifiSmall from "../assets/scenes/hotel-wifi.webp";
 import m365ChartSmall from "../assets/cases/m365-chart-small.webp";
 import m365Chart from "../assets/cases/m365-chart.webp";
+import { CODING_FEST } from "./links";
 
 export type Shot = { src: string; small?: string; alt: string; caption: string; width: number; height: number };
 
@@ -239,6 +240,7 @@ export const CASES: Case[] = [
       links: [
          { label: "App code", href: "https://github.com/MeNMaHomies/filterpass-mobile" },
          { label: "Benchmark code", href: "https://github.com/MeNMaHomies/filterpass-benchmark" },
+         CODING_FEST,
       ],
    },
 ];

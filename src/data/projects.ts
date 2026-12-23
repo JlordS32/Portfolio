@@ -97,7 +97,7 @@ export const PROJECTS: Project[] = [
    {
       id: "filterpass",
       hasCase: true,
-      award: "Runner-up, Best Project Idea 2026",
+      award: "Runner-up, USYD Coding Fest 2026",
       title: "FilterPass",
       image: filterpass,
       role: "Led a team of three",
