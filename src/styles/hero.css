@@ -14,7 +14,7 @@
 .hero-name {
    position: absolute;
    top: 3.25rem;
-   left: calc(var(--edge) - 0.01em);
+   left: calc(var(--side) - 0.01em);
    display: flex;
    font-size: var(--name);
    font-weight: 620;
@@ -52,9 +52,10 @@
 
 .hero-object {
    position: absolute;
+   --object: min(145svh, 104vw, 100rem);
    left: 53.5%;
-   bottom: -25svh;
-   width: min(165svh, 114vw);
+   top: calc(3.25rem + var(--name) * 0.6 - var(--object) * 0.09);
+   width: var(--object);
    mask-image: linear-gradient(to right, transparent, #000 6% 94%, transparent);
    height: auto;
    translate: -50% 0;
@@ -73,7 +74,7 @@
 .hero-copy {
    position: absolute;
    z-index: 1;
-   inset: auto var(--edge) var(--edge);
+   inset: auto var(--side) var(--edge);
    display: flex;
    align-items: flex-end;
    justify-content: space-between;
@@ -82,7 +83,7 @@
 }
 
 .hero-copy h1 {
-   font-size: clamp(1.75rem, 1.05rem + 2.6vw, 4rem);
+   font-size: clamp(1.75rem, 1.05rem + 2.6vw, 3.4rem);
    line-height: 1.05;
 }
 
@@ -115,7 +116,7 @@
 }
 
 .statement {
-   padding: var(--space) var(--edge) 0;
+   padding: var(--space) var(--side) 0;
 }
 
 .statement-text {
@@ -157,7 +158,6 @@
    }
 
    .hero-object {
-      bottom: auto;
       left: 50%;
       top: 12.5svh;
       width: min(122vw, 60svh);
