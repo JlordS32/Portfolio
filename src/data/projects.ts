@@ -77,7 +77,7 @@ export const PROJECTS: Project[] = [
          figure: "Live at 2 hotels",
          text: "A browser extension passes on the guest's details, so nobody types them in by hand.",
       },
-      alt: "The hotel app's dashboard, with 70 guests, an occupancy chart and the next checkouts",
+      alt: "The hotel app's dashboard with sample data: guest totals, two weeks of occupancy and the next checkouts",
       links: [],
    },
    {
