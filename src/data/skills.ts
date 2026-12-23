@@ -27,9 +27,9 @@ export const SKILLS = [
    },
    {
       title: "Websites",
-      text: "Landing pages and business sites, designed and built from scratch.",
+      text: "Landing pages and small sites, designed and built from scratch.",
       projects: [
-         { label: "This site", href: "https://github.com/JlordS32/Portfolio" },
+         { label: "This site's code", href: "https://github.com/JlordS32/Portfolio" },
          { label: "FatigueSense site", href: "https://fatiguesense-landing.vercel.app" },
       ],
    },

@@ -23,7 +23,7 @@
    max-width: 7em;
    font-size: clamp(3rem, 1.4rem + 6vw, 7.5rem);
    line-height: 0.92;
-   letter-spacing: -0.05em;
+   letter-spacing: -0.035em;
 }
 
 .contact-panel p {
@@ -94,6 +94,7 @@
 
 .snake-board .button {
    position: absolute;
+   bottom: 14%;
    background: var(--ink);
    color: var(--paper);
 }

@@ -8,6 +8,8 @@
 .portrait {
    grid-column: 1 / 5;
    grid-row: 1 / 4;
+   position: sticky;
+   top: 5rem;
    align-self: start;
    aspect-ratio: 4 / 5;
    overflow: clip;
@@ -123,6 +125,7 @@
    }
 
    .portrait {
+      position: static;
       width: min(100%, 24rem);
    }
 

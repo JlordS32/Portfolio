@@ -30,7 +30,7 @@ export const PROJECTS: Project[] = [
       id: "clipfarm",
       title: "ClipFarm",
       image: clipfarmPoster,
-      video: { src: clipfarmTrailer, hasSound: true, startsAt: 8.2 },
+      video: { src: clipfarmTrailer, hasSound: true, startsAt: 1.6 },
       credit: "Some app screens use sample data. Stream footage: Kai Cenat Live on YouTube. Not affiliated with or endorsed by Kai Cenat.",
       role: "Solo build, open source",
       lead: "Turns long streams into short vertical clips.",
@@ -68,7 +68,7 @@ export const PROJECTS: Project[] = [
       role: "Built at my day job",
       lead: "Microsoft 365 licence reports without the manual work.",
       detail:
-         "Built for Pacific Data Solutions, the IT company I work for. It pulls licence data from the Microsoft Graph API, charts it, and writes the PDF report a client receives.",
+         "A desktop app for Pacific Data Solutions, the IT company I work for. It pulls licence data from the Microsoft Graph API, charts it, and writes the PDF report a client receives.",
       tools: "Python, Plotly Dash, Flask, Pandas, Microsoft Graph API",
       alt: "M365 Reports dashboard with a licence chart, using sample data",
       note: "Made for work, so the code stays private.",
@@ -118,7 +118,7 @@ export const PROJECTS: Project[] = [
       detail:
          "I built the model training pipelines, the live demo and the landing page. The eye model scores 98% on our own test images and 89% on public ones. Still in development.",
       tools: "Python, PyTorch, MediaPipe, YOLO, React, Supabase",
-      alt: "FatigueSense landing page and its focus score panel",
+      alt: "FatigueSense landing page",
       links: [
          { label: "Visit the site", href: "https://fatiguesense-landing.vercel.app" },
          { label: "Code", href: "https://github.com/Fatigue-Sense/fatigue-sense" },

@@ -17,7 +17,7 @@ export const PROFILES = [
 
 export const SECTIONS = [
    { label: "Work", href: "#projects" },
-   { label: "Story", href: "#about" },
    { label: "Experience", href: "#work" },
+   { label: "Story", href: "#about" },
    { label: "Contact", href: "#contact" },
 ];

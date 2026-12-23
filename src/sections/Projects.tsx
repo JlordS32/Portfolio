@@ -56,7 +56,7 @@ const Projects = () => (
    <section id="projects" className="projects">
       <div className="section-head" data-reveal>
          <h2>Selected work</h2>
-         <p>AI systems, business software and games. Some I built alone, some with friends.</p>
+         <p>AI systems, business software and games. Some I built alone, some in teams.</p>
       </div>
       <div className="project-grid">
          {PROJECTS.map((project) => (
