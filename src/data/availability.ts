@@ -1,0 +1,11 @@
+const FINISHES_UNI = new Date("2027-11-21T00:00:00+11:00");
+
+const hasFinishedUni = Date.now() >= FINISHES_UNI.getTime();
+
+export const STUDY_LINE = hasFinishedUni
+   ? "with a Computing Science (Honours) degree in AI from UTS"
+   : "studying Computing Science (Honours) in AI at UTS";
+
+export const AVAILABILITY = hasFinishedUni
+   ? "Open to full-time developer and AI roles, and freelance projects."
+   : "Open to part-time and freelance work.\nFull-time from the end of 2027.";

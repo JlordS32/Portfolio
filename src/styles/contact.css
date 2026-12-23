@@ -1,0 +1,161 @@
+.contact {
+   padding: var(--space) var(--edge) 0;
+}
+
+.contact-grid {
+   display: grid;
+   grid-template-columns: 7fr 5fr;
+   gap: var(--gap);
+}
+
+.contact-panel {
+   display: flex;
+   flex-direction: column;
+   justify-content: space-between;
+   gap: 4rem;
+   padding: clamp(1.25rem, 2.4vw, 2.5rem);
+   background: var(--paper);
+   border-color: var(--paper);
+   color: var(--ink);
+}
+
+.contact-panel h2 {
+   max-width: 7em;
+   font-size: clamp(3rem, 1.4rem + 6vw, 7.5rem);
+   line-height: 0.92;
+   letter-spacing: -0.035em;
+}
+
+.contact-panel p {
+   max-width: 28rem;
+}
+
+.contact-panel .email {
+   max-width: none;
+   margin-block: 1.5rem 1.25rem;
+   font-size: var(--title);
+   font-weight: 560;
+   letter-spacing: -0.02em;
+   overflow-wrap: anywhere;
+}
+
+.contact-panel a:hover {
+   color: #c42410;
+}
+
+.contact-panel .button {
+   background: var(--ink);
+   color: var(--paper);
+}
+
+.contact-panel .button:hover {
+   background: #c42410;
+}
+
+.snake {
+   display: flex;
+   flex-direction: column;
+   height: 100%;
+   gap: 1rem;
+   padding: clamp(1.25rem, 1.8vw, 2rem);
+}
+
+.snake-bar {
+   display: flex;
+   align-items: baseline;
+   gap: 1.5rem;
+   font-variant-numeric: tabular-nums;
+}
+
+.snake-bar h3 {
+   margin-right: auto;
+}
+
+.snake-board {
+   position: relative;
+   display: grid;
+   place-items: center;
+   margin-block: auto;
+   touch-action: pan-y;
+   padding: 0.75rem;
+   background: #ccd5cf;
+   border-radius: 0.75rem;
+   outline: none;
+}
+
+.snake-board.is-playing {
+   touch-action: none;
+}
+
+.snake-board canvas {
+   width: 100%;
+   height: auto;
+}
+
+.snake-board .button {
+   position: absolute;
+   bottom: 14%;
+   background: var(--ink);
+   color: var(--paper);
+}
+
+.for-touch {
+   display: none;
+}
+
+.snake-board .button:hover {
+   background: #c42410;
+}
+
+@media (pointer: coarse) {
+   .for-touch {
+      display: inline;
+   }
+
+   .for-mouse {
+      display: none;
+   }
+}
+
+.footer {
+   padding-top: calc(var(--space) * 0.6);
+   overflow: clip;
+}
+
+.footer-row {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   justify-content: space-between;
+   gap: 0.5rem 2rem;
+}
+
+.footer-name {
+   margin-left: -0.01em;
+   padding-bottom: 0.08em;
+   font-size: var(--name);
+   font-weight: 620;
+   line-height: 0.98;
+   letter-spacing: -0.055em;
+   white-space: nowrap;
+}
+
+.email a {
+   display: inline-flex;
+   align-items: center;
+   min-height: 2.75rem;
+}
+
+@media (max-width: 560px) {
+   .footer .links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+   }
+}
+
+@media (max-width: 900px) {
+   .contact-grid {
+      grid-template-columns: 1fr;
+   }
+}

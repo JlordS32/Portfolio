@@ -1,83 +1,68 @@
-import type { CSSProperties } from "react";
-import Tilt from "../components/Tilt";
+import Clip from "../components/Clip";
+import OutLink from "../components/OutLink";
 import { PROJECTS, type Project } from "../data/projects";
 
-const Picture = ({ images, alt, layout, size: [width, height] }: Project) =>
-   images.length > 1 ? (
-      <Tilt className={layout}>
-         {images.map((image, index) => (
-            <img
-               key={image}
-               src={image}
-               alt={index ? "" : alt}
-               width={width}
-               height={height}
-            />
-         ))}
-      </Tilt>
-   ) : (
-      <Tilt>
-         <img
-            src={images[0]}
-            alt={alt}
-            width={width}
-            height={height}
-            loading="lazy"
-         />
-      </Tilt>
-   );
-
-const ProjectEntry = ({ project }: { project: Project }) => {
-   const { title, lead, detail, tools, layout, links } = project;
+const Panel = ({ project }: { project: Project }) => {
+   const { id, title, image, alt, lead, detail, tools, role, links, steps, video, note, credit, proof } =
+      project;
 
    return (
-      <article className={`project project-${layout}`}>
-         <h3
-            className="project-title"
-            data-scroll
-            style={{ "--letters": title.length } as CSSProperties}
-         >
-            {title}
-         </h3>
-         <Picture {...project} />
-         <div className="project-copy" data-reveal>
-            <p className="lead">{lead}</p>
-            <div>
-               <p>{detail}</p>
-               <p className="note">{tools}</p>
-               {links.length > 0 && (
-                  <p className="actions">
-                     {links.map(({ label, href }) => (
-                        <a
-                           key={href}
-                           className="link"
-                           href={href}
-                           target="_blank"
-                           rel="noopener noreferrer"
-                        >
-                           {label}
-                        </a>
-                     ))}
-                  </p>
-               )}
-            </div>
+      <article id={id} className={`panel project project-${id}`} data-reveal>
+         <div className="project-media">
+            {video ? (
+               <Clip poster={image} label={alt} {...video} />
+            ) : (
+               <img src={image} alt={alt} width="1600" height="1100" loading="lazy" />
+            )}
          </div>
+         <div className="project-copy">
+            <div className="project-name">
+               <h3>{title}</h3>
+               <p className="project-role">{role}</p>
+            </div>
+            <p className="lead">{lead}</p>
+            {proof && (
+               <p className="proof">
+                  <strong>{proof.figure}</strong> {proof.text}
+               </p>
+            )}
+            <p className="project-detail">{detail}</p>
+            <p className="quiet">{tools}</p>
+            {note && <p className="quiet">{note}</p>}
+            {links.length > 0 && (
+               <p className="links">
+                  {links.map((link) => (
+                     <OutLink key={link.href} {...link} />
+                  ))}
+               </p>
+            )}
+         </div>
+         {steps && (
+            <ol className="steps">
+               {steps.map((step) => (
+                  <li key={step.title}>
+                     <h4>{step.title}</h4>
+                     <p>{step.text}</p>
+                  </li>
+               ))}
+            </ol>
+         )}
+         {credit && <p className="credit">{credit}</p>}
       </article>
    );
 };
 
 const Projects = () => (
-   <section id="projects" className="paper projects">
-      <div className="opening" data-reveal>
-         <h2>Selected projects</h2>
-         <p className="lead">
-            AI systems, business software and games. Some I built alone, some
-            with friends.
-         </p>
+   <section id="projects" className="projects">
+      <div className="section-head" data-reveal>
+         <h2>Selected work</h2>
+         <p>AI systems, business software and games. Some I built alone, some in teams.</p>
       </div>
-      {PROJECTS.map((project) => (
-         <ProjectEntry key={project.title} project={project} />
-      ))}
+      <div className="project-grid">
+         {PROJECTS.map((project) => (
+            <Panel key={project.id} project={project} />
+         ))}
+      </div>
    </section>
 );
 

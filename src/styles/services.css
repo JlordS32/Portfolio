@@ -1,0 +1,127 @@
+.services {
+   padding: var(--space) var(--edge) 0;
+}
+
+.skills {
+   margin-top: clamp(2rem, 4vw, 4rem);
+   border-bottom: 1px solid var(--line);
+}
+
+.skills li {
+   position: relative;
+   display: grid;
+   grid-template-columns: repeat(12, 1fr);
+   gap: 0.25rem var(--gap);
+   align-items: baseline;
+   padding-block: 1.125rem;
+   border-top: 1px solid var(--line);
+}
+
+.skills li::before {
+   content: "";
+   position: absolute;
+   inset: -1px 0 auto;
+   height: 2px;
+   background: var(--red);
+   transform: scaleX(0);
+   transform-origin: left;
+   transition: transform 0.6s var(--ease);
+}
+
+.skills li:hover::before,
+.skills li:focus-within::before {
+   transform: scaleX(1);
+}
+
+.skills h3 {
+   grid-column: 1 / 5;
+}
+
+.skills li > p:nth-child(2) {
+   grid-column: 5 / 9;
+   max-width: 26rem;
+   color: var(--soft);
+}
+
+.skill-projects {
+   display: flex;
+   flex-wrap: wrap;
+   grid-column: 9 / -1;
+   justify-content: flex-end;
+   gap: 0 1.5rem;
+}
+
+.skill-projects a {
+   text-decoration: underline;
+   text-decoration-color: #5a676a;
+   text-decoration-thickness: 1px;
+   text-underline-offset: 0.3em;
+   padding-block: 0.5rem;
+   transition: color 0.2s;
+}
+
+.skill-projects a:hover {
+   color: var(--red);
+}
+
+.process {
+   display: grid;
+   grid-template-columns: repeat(12, 1fr);
+   gap: 2rem var(--gap);
+   margin-top: clamp(2rem, 4vw, 4rem);
+   padding: clamp(1.25rem, 1.8vw, 2rem);
+}
+
+.process > h3 {
+   grid-column: 1 / 5;
+   max-width: 8em;
+   font-size: clamp(1.75rem, 1.2rem + 1.7vw, 3rem);
+   line-height: 1.02;
+}
+
+.process ol {
+   display: grid;
+   grid-column: 5 / -1;
+   grid-template-columns: repeat(3, 1fr);
+   gap: 1.75rem 2rem;
+   align-self: center;
+}
+
+.process h4 {
+   margin-bottom: 0.375rem;
+   font-weight: 560;
+}
+
+.process li p {
+   max-width: 19rem;
+   color: var(--soft);
+}
+
+@media (max-width: 900px) {
+   .skills li {
+      grid-template-rows: auto 1fr;
+   }
+
+   .skills h3,
+   .skills li > p:nth-child(2) {
+      grid-column: 1 / 8;
+   }
+
+   .skill-projects {
+      grid-row: 1 / 3;
+      grid-column: 8 / -1;
+      flex-direction: column;
+      align-self: start;
+   }
+
+   .process > h3,
+   .process ol {
+      grid-column: 1 / -1;
+   }
+}
+
+@media (max-width: 560px) {
+   .process ol {
+      grid-template-columns: 1fr;
+   }
+}
