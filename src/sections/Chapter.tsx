@@ -12,6 +12,8 @@ type ChapterProps = {
    onSelect: () => void;
 };
 
+const WAITING = 0.6;
+
 const Chapter = (props: ChapterProps) => {
    const { chapter, isPinned, isStill, isActive, progress, onSelect } = props;
    const { label, title, text, frames, size, from, to } = chapter;
@@ -35,8 +37,8 @@ const Chapter = (props: ChapterProps) => {
    useScrollProgress(panelRef, "passing", follow);
 
    useEffect(() => {
-      if (isPinned) play(progress);
-   }, [isPinned, play, progress]);
+      if (isPinned) play(isActive || progress > 0 ? progress : WAITING);
+   }, [isPinned, isActive, play, progress]);
 
    return (
       <article

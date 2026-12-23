@@ -52,7 +52,7 @@ const Contact = () => {
                </div>
             </div>
          </div>
-         <div className="snake-row" data-reveal>
+         <div className="panel snake-row" data-reveal>
             <div>
                <h3>Before you go</h3>
                <p>The game this story started with. Beat your own best score.</p>

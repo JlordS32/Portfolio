@@ -1,5 +1,4 @@
 import Header from "./components/Header";
-import Quote from "./components/Quote";
 import { useReveal } from "./hooks/useReveal";
 import Contact from "./sections/Contact";
 import Experience from "./sections/Experience";
@@ -20,7 +19,6 @@ const Home = () => {
             <Hero />
             <Services />
             <Projects />
-            <Quote />
             <Process />
             <Speed />
             <Experience />

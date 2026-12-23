@@ -117,7 +117,7 @@ export const PROJECTS: Project[] = [
       role: "Core game built in 3 hours",
       lead: "A one-thumb climbing game.",
       detail:
-         "Swing round a star, let go on the gold, stay above the water. I designed it, built it with AI coding tools, and had automated players test how hard it is.",
+         "I designed it, built it with AI coding tools, and had automated players test how hard it is.",
       tools: "JavaScript, Canvas, Android, Supabase, Playwright",
       alt: "Let Go gameplay",
       links: [
