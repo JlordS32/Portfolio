@@ -184,11 +184,13 @@
 
 @media (max-width: 700px) {
    .project-grid .project-media:has(video) {
+      flex: none;
       aspect-ratio: auto;
       background: none;
    }
 
    .project-media video {
+      height: auto;
       aspect-ratio: 16 / 9;
    }
 
