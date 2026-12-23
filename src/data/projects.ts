@@ -1,7 +1,7 @@
 import fatiguesense from "../assets/scenes/fatiguesense.webp";
 import filterpass from "../assets/scenes/filterpass.webp";
-import hotelWifi from "../assets/cases/hotel-wifi.webp";
-import hotelWifiSmall from "../assets/scenes/hotel-wifi.webp";
+import hotelDashboardSmall from "../assets/cases/hotel-dashboard-small.webp";
+import hotelDashboard from "../assets/cases/hotel-dashboard.webp";
 import invoiceApp from "../assets/scenes/invoice-app.webp";
 import m365 from "../assets/scenes/m365.webp";
 import magiplant from "../assets/scenes/magiplant.webp";
@@ -57,7 +57,7 @@ export const PROJECTS: Project[] = [
          },
          {
             title: "Recover",
-            text: "PostgreSQL holds the job queue, so a crash never loses work.",
+            text: "A crash never loses work, because every job is saved.",
          },
          {
             title: "Approve",
@@ -69,15 +69,15 @@ export const PROJECTS: Project[] = [
       id: "hotel-wifi",
       hasCase: true,
       title: "Hotel Wi-Fi",
-      image: hotelWifi,
-      small: hotelWifiSmall,
+      image: hotelDashboard,
+      small: hotelDashboardSmall,
       role: "Led the build at my IT job",
       lead: "Creates a Wi-Fi login for every hotel guest.",
       proof: {
          figure: "Live at 2 hotels",
          text: "A browser extension passes on the guest's details, so nobody types them in by hand.",
       },
-      alt: "Diagram: a browser extension passes on the guest details, the Wi-Fi app makes the account, Active Directory and RADIUS check the login, and the guest is online",
+      alt: "The hotel app's dashboard, with 70 guests, an occupancy chart and the next checkouts",
       links: [],
    },
    {
