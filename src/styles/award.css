@@ -52,8 +52,21 @@
 }
 
 .quote figcaption {
+   display: flex;
+   align-items: center;
+   gap: 1.25rem;
+}
+
+.quote figcaption div {
    display: grid;
    justify-items: start;
+}
+
+.quote figcaption img {
+   width: clamp(5rem, 6.5vw, 7rem);
+   height: auto;
+   aspect-ratio: 1;
+   border-radius: 50%;
 }
 
 .quote figcaption span {
