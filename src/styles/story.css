@@ -1,5 +1,5 @@
 .story {
-   padding: var(--space) var(--edge) 0;
+   padding: var(--space) var(--side) 0;
 }
 
 .chapters {
@@ -53,7 +53,7 @@
    flex-direction: column;
    height: 100svh;
    min-height: 36rem;
-   padding: 4.5rem var(--edge) var(--edge);
+   padding: 4.5rem var(--side) var(--edge);
 }
 
 .is-pinned .chapters {

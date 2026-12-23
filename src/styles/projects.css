@@ -1,5 +1,5 @@
 .projects {
-   padding: var(--space) var(--edge) 0;
+   padding: var(--space) var(--side) 0;
 }
 
 .project-grid {

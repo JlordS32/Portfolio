@@ -2,7 +2,7 @@
    display: grid;
    grid-template-columns: repeat(12, 1fr);
    gap: 0 var(--gap);
-   padding: var(--space) var(--edge) 0;
+   padding: var(--space) var(--side) 0;
 }
 
 .portrait {
