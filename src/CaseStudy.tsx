@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import Header from "./components/Header";
 import OutLink from "./components/OutLink";
+import Quote from "./components/Quote";
 import { CASES, type Shot } from "./data/cases";
 import { EMAIL_LINK } from "./data/links";
 import { useReveal } from "./hooks/useReveal";
@@ -41,7 +42,7 @@ const CaseStudy = () => {
 
    if (!study) return <NotFound />;
 
-   const { title, summary, facts, shots, flow, parts, links } = study;
+   const { title, summary, facts, shots, flow, parts, links, hasQuote } = study;
    const [cover, ...others] = shots;
    const isTall = cover.height > cover.width;
    const next = CASES[(index + 1) % CASES.length];
@@ -105,6 +106,7 @@ const CaseStudy = () => {
                   </div>
                ))}
             </section>
+            {hasQuote && <Quote />}
             <footer className="case-end">
                <div className="panel case-ask">
                   <h2>Need something like this?</h2>

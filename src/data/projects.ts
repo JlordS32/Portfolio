@@ -57,7 +57,7 @@ export const PROJECTS: Project[] = [
          },
          {
             title: "Recover",
-            text: "PostgreSQL holds the job queue, so a crash never loses work.",
+            text: "A crash never loses work, because every job is saved.",
          },
          {
             title: "Approve",

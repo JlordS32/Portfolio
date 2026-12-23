@@ -12,9 +12,9 @@ const Experience = () => {
          <div className="portrait" data-reveal>
             <img
                src={portrait}
-               alt="Jaylou in glasses and a checked shirt"
-               width="1000"
-               height="1130"
+               alt="Jaylou in black glasses and a black T-shirt"
+               width="980"
+               height="1225"
                loading="lazy"
             />
          </div>
