@@ -1,5 +1,6 @@
 .hero {
    --p: 0;
+   --name: min(36vw, 31.75rem, 56svh);
    height: 150svh;
 }
 
@@ -129,6 +130,7 @@
    }
 
    .hero {
+      --name: 34.2vw;
       height: auto;
    }
 
